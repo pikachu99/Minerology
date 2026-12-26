@@ -1,0 +1,4 @@
+// 1.21.1	2026-12-26T12:09:48.3757502	Loot Tables
+cf470cf3c14c93bcbee0c459feea54193bb2e10a data/minerology/loot_table/blocks/raw_tin_block.json
+6f6add821b2e09ff380241c02191477b5c5c7ad1 data/minerology/loot_table/blocks/tin_block.json
+446c7e6304243db3dc92bf8714ebc8593e817eb4 data/minerology/loot_table/blocks/tin_ore.json
