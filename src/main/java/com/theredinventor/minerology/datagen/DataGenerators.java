@@ -30,8 +30,7 @@ public final class DataGenerators {
         // 1. Datapack builtin entries (worldgen, configured/placed features, biome modifiers, dimensions, damage types).
         RegistrySetBuilder registryBuilder = new RegistrySetBuilder();
         // TODO: Register datapack entries here as you add worldgen/dimensions.
-
-        DatapackBuiltinEntriesProvider datapackProvider = generator.addProvider(
+            DatapackBuiltinEntriesProvider datapackProvider = generator.addProvider(
                 event.includeServer(),
                 new DatapackBuiltinEntriesProvider(
                         packOutput,
@@ -39,11 +38,10 @@ public final class DataGenerators {
                         registryBuilder,
                         Set.of(Minerology.MODID)
                 )
-        );
+            );
         CompletableFuture<HolderLookup.Provider> datapackLookupProvider = datapackProvider.getRegistryProvider();
 
         // 2. Server-side providers (recipes, loot tables, block/item/dimension tags).
-        // TODO: Add ModRecipeProvider, ModLootTableProvider, ModBlockTagsProvider, ModItemTagsProvider.
             ModBlockTagsProvider blockTagsProvider = generator.addProvider(
                     event.includeServer(), new ModBlockTagsProvider(
                         packOutput,
@@ -66,7 +64,18 @@ public final class DataGenerators {
             ));
 
         // 3. Client-side providers (blockstates, item models, lang).
-        // TODO: Add ModBlockStateProvider, ModItemModelProvider, ModLanguageProvider.
+            generator.addProvider(
+                event.includeClient(),
+                new ModBlockStateProvider(packOutput, existingFileHelper)
+            );
+            generator.addProvider(
+                event.includeClient(),
+                new ModItemModelProvider(packOutput, existingFileHelper)
+            );
+            generator.addProvider(
+                event.includeClient(),
+                new ModLanguageProvider(packOutput)
+            );
         var unused = existingFileHelper;
         var unusedLookup = datapackLookupProvider;
     }
