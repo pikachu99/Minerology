@@ -1,8 +1,12 @@
 package com.theredinventor.minerology.datagen;
 
 import com.theredinventor.minerology.Minerology;
+import com.theredinventor.minerology.worldgen.ModBiomeModifiers;
+import com.theredinventor.minerology.worldgen.ModConfiguredFeatures;
+import com.theredinventor.minerology.worldgen.ModPlacedFeatures;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.RegistrySetBuilder;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.data.DataGenerator;
 import net.minecraft.data.PackOutput;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -10,6 +14,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.common.data.DatapackBuiltinEntriesProvider;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
+import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
 import java.util.Set;
 import java.util.concurrent.CompletableFuture;
@@ -29,7 +34,10 @@ public final class DataGenerators {
 
         // 1. Datapack builtin entries (worldgen, configured/placed features, biome modifiers, dimensions, damage types).
         RegistrySetBuilder registryBuilder = new RegistrySetBuilder();
-        // TODO: Register datapack entries here as you add worldgen/dimensions.
+        registryBuilder
+                .add(Registries.CONFIGURED_FEATURE, ModConfiguredFeatures::bootstrap)
+                .add(Registries.PLACED_FEATURE, ModPlacedFeatures::bootstrap)
+                .add(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ModBiomeModifiers::bootstrap);
             DatapackBuiltinEntriesProvider datapackProvider = generator.addProvider(
                 event.includeServer(),
                 new DatapackBuiltinEntriesProvider(

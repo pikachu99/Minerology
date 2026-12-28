@@ -1,5 +1,7 @@
 {
   "values": [
-    "minerology:tin_ore"
+    "minerology:tin_ore",
+    "minerology:nether_tin_ore",
+    "minerology:end_tin_ore"
   ]
 }

@@ -1,14 +1,20 @@
-// 1.21.1	2026-12-27T00:27:44.4716183	Block States: minerology
+// 1.21.1	2026-12-27T13:17:14.2322345	Block States: minerology
 db0969586c82ef813b63391eb0e3a424c9758519 assets/minerology/blockstates/deepslate_tin_ore.json
+a7211e6ee70f7794e26f9308d2e31672736d09a5 assets/minerology/blockstates/end_tin_ore.json
+dac413474f00c242901e28177104de1497072c4b assets/minerology/blockstates/nether_tin_ore.json
 bb974c910cb29b7ba74df82e7b460f816ac49ad7 assets/minerology/blockstates/raw_tin_block.json
 eed9afd7bac1c33ca5d0ae7fe125e78c834aafac assets/minerology/blockstates/tin_block.json
 d9fdff89317bd1f95a37b9a50c65fef8b54c4f12 assets/minerology/blockstates/tin_ore.json
 ab978d27b0c1f55552b6f87247b7ea37f7fc9deb assets/minerology/models/block/deepslate_tin_ore.json
+c32ed9de10f7cb30a2ecda94a613912a86d3c63e assets/minerology/models/block/end_tin_ore.json
+f51122dbea06654ca49ede06287ada80fedf4bcf assets/minerology/models/block/nether_tin_ore.json
 11d17caaa965ded481a3fbc1c7d0e49502bbf5af assets/minerology/models/block/ore_base.json
 b1d80fe17049792cabf4e798bfb3b21e6789ba58 assets/minerology/models/block/raw_tin_block.json
 c373f8dda0f69441db80da33f0bc8e61a9fb5177 assets/minerology/models/block/tin_block.json
 57d8448d11752799a17e4f8f870d605492afdab9 assets/minerology/models/block/tin_ore.json
 c55e1a27ff64af52803cd878d54cd9663066f8db assets/minerology/models/item/deepslate_tin_ore.json
+e1cae7244f85d424738f3d74f83f2f6682b41b46 assets/minerology/models/item/end_tin_ore.json
+8dcf05e98b40325cda07bb37e5a6340f32ace70a assets/minerology/models/item/nether_tin_ore.json
 51725e1274f8d05f1806e432eef01b66fc6ad2a3 assets/minerology/models/item/raw_tin_block.json
 635046367032694d372679af91e3e4a2bf69a886 assets/minerology/models/item/tin_block.json
 a1eccc926270aaa75213f4d3c7919b14b5afc898 assets/minerology/models/item/tin_ore.json

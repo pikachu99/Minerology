@@ -1,4 +1,7 @@
-// 1.21.1	2026-12-26T12:09:48.3757502	Loot Tables
+// 1.21.1	2026-12-27T13:17:14.2327343	Loot Tables
+b4601c7796ae0c4fd633bd361d72c53670f82b69 data/minerology/loot_table/blocks/deepslate_tin_ore.json
+a083b7b19ae420673ffb6a4d3467fdd159e9dce1 data/minerology/loot_table/blocks/end_tin_ore.json
+fff611daaadce64b3198a51ec6bc1b2c2fa7fc93 data/minerology/loot_table/blocks/nether_tin_ore.json
 cf470cf3c14c93bcbee0c459feea54193bb2e10a data/minerology/loot_table/blocks/raw_tin_block.json
 6f6add821b2e09ff380241c02191477b5c5c7ad1 data/minerology/loot_table/blocks/tin_block.json
 446c7e6304243db3dc92bf8714ebc8593e817eb4 data/minerology/loot_table/blocks/tin_ore.json

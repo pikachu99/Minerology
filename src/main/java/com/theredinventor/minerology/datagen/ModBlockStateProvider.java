@@ -30,12 +30,43 @@ public class ModBlockStateProvider extends BlockStateProvider {
         // 3. Register all Tin Ore stone variants (update block field names if yours differ)
         layeredOreBlock(ModBlocks.TIN_ORE, oreBaseParent, mcLoc("block/stone"), tinOverlay);
         layeredOreBlock(ModBlocks.DEEPSLATE_TIN_ORE, oreBaseParent, mcLoc("block/deepslate"), tinOverlay);
-        //layeredOreBlock(ModBlocks.NETHER_TIN_ORE, oreBaseParent, mcLoc("block/netherrack"), tinOverlay);
-        //layeredOreBlock(ModBlocks.END_TIN_ORE, oreBaseParent, mcLoc("block/end_stone"), tinOverlay);
+        layeredOreBlock(ModBlocks.NETHER_TIN_ORE, oreBaseParent, mcLoc("block/netherrack"), tinOverlay);
+        layeredOreBlock(ModBlocks.END_TIN_ORE, oreBaseParent, mcLoc("block/end_stone"), tinOverlay);
+
+        layeredOreBlock(ModBlocks.ACTINIUM_ORE, oreBaseParent, mcLoc("block/stone"), tinOverlay);
+        layeredOreBlock(ModBlocks.DEEPSLATE_ACTINIUM_ORE, oreBaseParent, mcLoc("block/deepslate"), tinOverlay);
+        layeredOreBlock(ModBlocks.NETHER_ACTINIUM_ORE, oreBaseParent, mcLoc("block/netherrack"), tinOverlay);
+        layeredOreBlock(ModBlocks.END_ACTINIUM_ORE, oreBaseParent, mcLoc("block/end_stone"), tinOverlay);
+        layeredOreBlock(ModBlocks.ALUMINUM_ORE, oreBaseParent, mcLoc("block/stone"), tinOverlay);
+        layeredOreBlock(ModBlocks.DEEPSLATE_ALUMINUM_ORE, oreBaseParent, mcLoc("block/deepslate"), tinOverlay);
+        layeredOreBlock(ModBlocks.NETHER_ALUMINUM_ORE, oreBaseParent, mcLoc("block/netherrack"), tinOverlay);
+        layeredOreBlock(ModBlocks.END_ALUMINUM_ORE, oreBaseParent, mcLoc("block/end_stone"), tinOverlay);
+        layeredOreBlock(ModBlocks.ANTIMONY_ORE, oreBaseParent, mcLoc("block/stone"), tinOverlay);
+        layeredOreBlock(ModBlocks.DEEPSLATE_ANTIMONY_ORE, oreBaseParent, mcLoc("block/deepslate"), tinOverlay);
+        layeredOreBlock(ModBlocks.NETHER_ANTIMONY_ORE, oreBaseParent, mcLoc("block/netherrack"), tinOverlay);
+        layeredOreBlock(ModBlocks.END_ANTIMONY_ORE, oreBaseParent, mcLoc("block/end_stone"), tinOverlay);
+        layeredOreBlock(ModBlocks.BISMUTH_ORE, oreBaseParent, mcLoc("block/stone"), tinOverlay);
+        layeredOreBlock(ModBlocks.DEEPSLATE_BISMUTH_ORE, oreBaseParent, mcLoc("block/deepslate"), tinOverlay);
+        layeredOreBlock(ModBlocks.NETHER_BISMUTH_ORE, oreBaseParent, mcLoc("block/netherrack"), tinOverlay);
+        layeredOreBlock(ModBlocks.END_BISMUTH_ORE, oreBaseParent, mcLoc("block/end_stone"), tinOverlay);
+        layeredOreBlock(ModBlocks.CHROMIUM_ORE, oreBaseParent, mcLoc("block/stone"), tinOverlay);
+        layeredOreBlock(ModBlocks.DEEPSLATE_CHROMIUM_ORE, oreBaseParent, mcLoc("block/deepslate"), tinOverlay);
+        layeredOreBlock(ModBlocks.NETHER_CHROMIUM_ORE, oreBaseParent, mcLoc("block/netherrack"), tinOverlay);
+        layeredOreBlock(ModBlocks.END_CHROMIUM_ORE, oreBaseParent, mcLoc("block/end_stone"), tinOverlay);
 
         // 4. Keep your existing solid storage blocks
         simpleBlockWithItem(ModBlocks.RAW_TIN_BLOCK.get(), cubeAll(ModBlocks.RAW_TIN_BLOCK.get()));
         simpleBlockWithItem(ModBlocks.TIN_BLOCK.get(), cubeAll(ModBlocks.TIN_BLOCK.get()));
+        simpleBlockWithItem(ModBlocks.RAW_ACTINIUM_BLOCK.get(), cubeAll(ModBlocks.RAW_ACTINIUM_BLOCK.get()));
+        simpleBlockWithItem(ModBlocks.ACTINIUM_BLOCK.get(), cubeAll(ModBlocks.ACTINIUM_BLOCK.get()));
+        simpleBlockWithItem(ModBlocks.RAW_ALUMINUM_BLOCK.get(), cubeAll(ModBlocks.RAW_ALUMINUM_BLOCK.get()));
+        simpleBlockWithItem(ModBlocks.ALUMINUM_BLOCK.get(), cubeAll(ModBlocks.ALUMINUM_BLOCK.get()));
+        simpleBlockWithItem(ModBlocks.RAW_ANTIMONY_BLOCK.get(), cubeAll(ModBlocks.RAW_ANTIMONY_BLOCK.get()));
+        simpleBlockWithItem(ModBlocks.ANTIMONY_BLOCK.get(), cubeAll(ModBlocks.ANTIMONY_BLOCK.get()));
+        simpleBlockWithItem(ModBlocks.RAW_BISMUTH_BLOCK.get(), cubeAll(ModBlocks.RAW_BISMUTH_BLOCK.get()));
+        simpleBlockWithItem(ModBlocks.BISMUTH_BLOCK.get(), cubeAll(ModBlocks.BISMUTH_BLOCK.get()));
+        simpleBlockWithItem(ModBlocks.RAW_CHROMIUM_BLOCK.get(), cubeAll(ModBlocks.RAW_CHROMIUM_BLOCK.get()));
+        simpleBlockWithItem(ModBlocks.CHROMIUM_BLOCK.get(), cubeAll(ModBlocks.CHROMIUM_BLOCK.get()));
     }
 
     private ModelFile createLayeredOreParent() {
