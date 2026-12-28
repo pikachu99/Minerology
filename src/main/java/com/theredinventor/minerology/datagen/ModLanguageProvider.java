@@ -72,5 +72,221 @@ public class ModLanguageProvider extends LanguageProvider {
         addBlock(ModBlocks.RAW_CHROMIUM_BLOCK, "Block of Raw Chromium");
         addItem(ModItems.CHROMIUM_INGOT, "Chromium Ingot");
         addItem(ModItems.RAW_CHROMIUM, "Raw Chromium");
+
+        addBlock(ModBlocks.COBALT_ORE, "Cobalt Ore");
+        addBlock(ModBlocks.DEEPSLATE_COBALT_ORE, "Deepslate Cobalt Ore");
+        addBlock(ModBlocks.NETHER_COBALT_ORE, "Nether Cobalt Ore");
+        addBlock(ModBlocks.END_COBALT_ORE, "End Cobalt Ore");
+        addBlock(ModBlocks.COBALT_BLOCK, "Block of Cobalt");
+        addBlock(ModBlocks.RAW_COBALT_BLOCK, "Block of Raw Cobalt");
+        addItem(ModItems.COBALT_INGOT, "Cobalt Ingot");
+        addItem(ModItems.RAW_COBALT, "Raw Cobalt");
+
+        addBlock(ModBlocks.INDIUM_ORE, "Indium Ore");
+        addBlock(ModBlocks.DEEPSLATE_INDIUM_ORE, "Deepslate Indium Ore");
+        addBlock(ModBlocks.NETHER_INDIUM_ORE, "Nether Indium Ore");
+        addBlock(ModBlocks.END_INDIUM_ORE, "End Indium Ore");
+        addBlock(ModBlocks.INDIUM_BLOCK, "Block of Indium");
+        addBlock(ModBlocks.RAW_INDIUM_BLOCK, "Block of Raw Indium");
+        addItem(ModItems.INDIUM_INGOT, "Indium Ingot");
+        addItem(ModItems.RAW_INDIUM, "Raw Indium");
+
+        addBlock(ModBlocks.IRIDIUM_ORE, "Iridium Ore");
+        addBlock(ModBlocks.DEEPSLATE_IRIDIUM_ORE, "Deepslate Iridium Ore");
+        addBlock(ModBlocks.NETHER_IRIDIUM_ORE, "Nether Iridium Ore");
+        addBlock(ModBlocks.END_IRIDIUM_ORE, "End Iridium Ore");
+        addBlock(ModBlocks.IRIDIUM_BLOCK, "Block of Iridium");
+        addBlock(ModBlocks.RAW_IRIDIUM_BLOCK, "Block of Raw Iridium");
+        addItem(ModItems.IRIDIUM_INGOT, "Iridium Ingot");
+        addItem(ModItems.RAW_IRIDIUM, "Raw Iridium");
+
+        addBlock(ModBlocks.LEAD_ORE, "Lead Ore");
+        addBlock(ModBlocks.DEEPSLATE_LEAD_ORE, "Deepslate Lead Ore");
+        addBlock(ModBlocks.NETHER_LEAD_ORE, "Nether Lead Ore");
+        addBlock(ModBlocks.END_LEAD_ORE, "End Lead Ore");
+        addBlock(ModBlocks.LEAD_BLOCK, "Block of Lead");
+        addBlock(ModBlocks.RAW_LEAD_BLOCK, "Block of Raw Lead");
+        addItem(ModItems.LEAD_INGOT, "Lead Ingot");
+        addItem(ModItems.RAW_LEAD, "Raw Lead");
+
+        addBlock(ModBlocks.LITHIUM_ORE, "Lithium Ore");
+        addBlock(ModBlocks.DEEPSLATE_LITHIUM_ORE, "Deepslate Lithium Ore");
+        addBlock(ModBlocks.NETHER_LITHIUM_ORE, "Nether Lithium Ore");
+        addBlock(ModBlocks.END_LITHIUM_ORE, "End Lithium Ore");
+        addBlock(ModBlocks.LITHIUM_BLOCK, "Block of Lithium");
+        addBlock(ModBlocks.RAW_LITHIUM_BLOCK, "Block of Raw Lithium");
+        addItem(ModItems.LITHIUM_INGOT, "Lithium Ingot");
+        addItem(ModItems.RAW_LITHIUM, "Raw Lithium");
+
+        addBlock(ModBlocks.MAGNESIUM_ORE, "Magnesium Ore");
+        addBlock(ModBlocks.DEEPSLATE_MAGNESIUM_ORE, "Deepslate Magnesium Ore");
+        addBlock(ModBlocks.NETHER_MAGNESIUM_ORE, "Nether Magnesium Ore");
+        addBlock(ModBlocks.END_MAGNESIUM_ORE, "End Magnesium Ore");
+        addBlock(ModBlocks.MAGNESIUM_BLOCK, "Block of Magnesium");
+        addBlock(ModBlocks.RAW_MAGNESIUM_BLOCK, "Block of Raw Magnesium");
+        addItem(ModItems.MAGNESIUM_INGOT, "Magnesium Ingot");
+        addItem(ModItems.RAW_MAGNESIUM, "Raw Magnesium");
+
+        addBlock(ModBlocks.MANGANESE_ORE, "Manganese Ore");
+        addBlock(ModBlocks.DEEPSLATE_MANGANESE_ORE, "Deepslate Manganese Ore");
+        addBlock(ModBlocks.NETHER_MANGANESE_ORE, "Nether Manganese Ore");
+        addBlock(ModBlocks.END_MANGANESE_ORE, "End Manganese Ore");
+        addBlock(ModBlocks.MANGANESE_BLOCK, "Block of Manganese");
+        addBlock(ModBlocks.RAW_MANGANESE_BLOCK, "Block of Raw Manganese");
+        addItem(ModItems.MANGANESE_INGOT, "Manganese Ingot");
+        addItem(ModItems.RAW_MANGANESE, "Raw Manganese");
+
+        addBlock(ModBlocks.MERCURY_ORE, "Mercury Ore");
+        addBlock(ModBlocks.DEEPSLATE_MERCURY_ORE, "Deepslate Mercury Ore");
+        addBlock(ModBlocks.NETHER_MERCURY_ORE, "Nether Mercury Ore");
+        addBlock(ModBlocks.END_MERCURY_ORE, "End Mercury Ore");
+        addBlock(ModBlocks.MERCURY_BLOCK, "Block of Mercury");
+        addBlock(ModBlocks.RAW_MERCURY_BLOCK, "Block of Raw Mercury");
+        addItem(ModItems.MERCURY_INGOT, "Mercury Ingot");
+        addItem(ModItems.RAW_MERCURY, "Raw Mercury");
+
+        addBlock(ModBlocks.NICKEL_ORE, "Nickel Ore");
+        addBlock(ModBlocks.DEEPSLATE_NICKEL_ORE, "Deepslate Nickel Ore");
+        addBlock(ModBlocks.NETHER_NICKEL_ORE, "Nether Nickel Ore");
+        addBlock(ModBlocks.END_NICKEL_ORE, "End Nickel Ore");
+        addBlock(ModBlocks.NICKEL_BLOCK, "Block of Nickel");
+        addBlock(ModBlocks.RAW_NICKEL_BLOCK, "Block of Raw Nickel");
+        addItem(ModItems.NICKEL_INGOT, "Nickel Ingot");
+        addItem(ModItems.RAW_NICKEL, "Raw Nickel");
+
+        addBlock(ModBlocks.OSMIUM_ORE, "Osmium Ore");
+        addBlock(ModBlocks.DEEPSLATE_OSMIUM_ORE, "Deepslate Osmium Ore");
+        addBlock(ModBlocks.NETHER_OSMIUM_ORE, "Nether Osmium Ore");
+        addBlock(ModBlocks.END_OSMIUM_ORE, "End Osmium Ore");
+        addBlock(ModBlocks.OSMIUM_BLOCK, "Block of Osmium");
+        addBlock(ModBlocks.RAW_OSMIUM_BLOCK, "Block of Raw Osmium");
+        addItem(ModItems.OSMIUM_INGOT, "Osmium Ingot");
+        addItem(ModItems.RAW_OSMIUM, "Raw Osmium");
+
+        addBlock(ModBlocks.PLATINUM_ORE, "Platinum Ore");
+        addBlock(ModBlocks.DEEPSLATE_PLATINUM_ORE, "Deepslate Platinum Ore");
+        addBlock(ModBlocks.NETHER_PLATINUM_ORE, "Nether Platinum Ore");
+        addBlock(ModBlocks.END_PLATINUM_ORE, "End Platinum Ore");
+        addBlock(ModBlocks.PLATINUM_BLOCK, "Block of Platinum");
+        addBlock(ModBlocks.RAW_PLATINUM_BLOCK, "Block of Raw Platinum");
+        addItem(ModItems.PLATINUM_INGOT, "Platinum Ingot");
+        addItem(ModItems.RAW_PLATINUM, "Raw Platinum");
+
+        addBlock(ModBlocks.PLUTONIUM_ORE, "Plutonium Ore");
+        addBlock(ModBlocks.DEEPSLATE_PLUTONIUM_ORE, "Deepslate Plutonium Ore");
+        addBlock(ModBlocks.NETHER_PLUTONIUM_ORE, "Nether Plutonium Ore");
+        addBlock(ModBlocks.END_PLUTONIUM_ORE, "End Plutonium Ore");
+        addBlock(ModBlocks.PLUTONIUM_BLOCK, "Block of Plutonium");
+        addBlock(ModBlocks.RAW_PLUTONIUM_BLOCK, "Block of Raw Plutonium");
+        addItem(ModItems.PLUTONIUM_INGOT, "Plutonium Ingot");
+        addItem(ModItems.RAW_PLUTONIUM, "Raw Plutonium");
+
+        addBlock(ModBlocks.POLONIUM_ORE, "Polonium Ore");
+        addBlock(ModBlocks.DEEPSLATE_POLONIUM_ORE, "Deepslate Polonium Ore");
+        addBlock(ModBlocks.NETHER_POLONIUM_ORE, "Nether Polonium Ore");
+        addBlock(ModBlocks.END_POLONIUM_ORE, "End Polonium Ore");
+        addBlock(ModBlocks.POLONIUM_BLOCK, "Block of Polonium");
+        addBlock(ModBlocks.RAW_POLONIUM_BLOCK, "Block of Raw Polonium");
+        addItem(ModItems.POLONIUM_INGOT, "Polonium Ingot");
+        addItem(ModItems.RAW_POLONIUM, "Raw Polonium");
+
+        addBlock(ModBlocks.PROMETHIUM_ORE, "Promethium Ore");
+        addBlock(ModBlocks.DEEPSLATE_PROMETHIUM_ORE, "Deepslate Promethium Ore");
+        addBlock(ModBlocks.NETHER_PROMETHIUM_ORE, "Nether Promethium Ore");
+        addBlock(ModBlocks.END_PROMETHIUM_ORE, "End Promethium Ore");
+        addBlock(ModBlocks.PROMETHIUM_BLOCK, "Block of Promethium");
+        addBlock(ModBlocks.RAW_PROMETHIUM_BLOCK, "Block of Raw Promethium");
+        addItem(ModItems.PROMETHIUM_INGOT, "Promethium Ingot");
+        addItem(ModItems.RAW_PROMETHIUM, "Raw Promethium");
+
+        addBlock(ModBlocks.RADIUM_ORE, "Radium Ore");
+        addBlock(ModBlocks.DEEPSLATE_RADIUM_ORE, "Deepslate Radium Ore");
+        addBlock(ModBlocks.NETHER_RADIUM_ORE, "Nether Radium Ore");
+        addBlock(ModBlocks.END_RADIUM_ORE, "End Radium Ore");
+        addBlock(ModBlocks.RADIUM_BLOCK, "Block of Radium");
+        addBlock(ModBlocks.RAW_RADIUM_BLOCK, "Block of Raw Radium");
+        addItem(ModItems.RADIUM_INGOT, "Radium Ingot");
+        addItem(ModItems.RAW_RADIUM, "Raw Radium");
+
+        addBlock(ModBlocks.RHODIUM_ORE, "Rhodium Ore");
+        addBlock(ModBlocks.DEEPSLATE_RHODIUM_ORE, "Deepslate Rhodium Ore");
+        addBlock(ModBlocks.NETHER_RHODIUM_ORE, "Nether Rhodium Ore");
+        addBlock(ModBlocks.END_RHODIUM_ORE, "End Rhodium Ore");
+        addBlock(ModBlocks.RHODIUM_BLOCK, "Block of Rhodium");
+        addBlock(ModBlocks.RAW_RHODIUM_BLOCK, "Block of Raw Rhodium");
+        addItem(ModItems.RHODIUM_INGOT, "Rhodium Ingot");
+        addItem(ModItems.RAW_RHODIUM, "Raw Rhodium");
+
+        addBlock(ModBlocks.SILVER_ORE, "Silver Ore");
+        addBlock(ModBlocks.DEEPSLATE_SILVER_ORE, "Deepslate Silver Ore");
+        addBlock(ModBlocks.NETHER_SILVER_ORE, "Nether Silver Ore");
+        addBlock(ModBlocks.END_SILVER_ORE, "End Silver Ore");
+        addBlock(ModBlocks.SILVER_BLOCK, "Block of Silver");
+        addBlock(ModBlocks.RAW_SILVER_BLOCK, "Block of Raw Silver");
+        addItem(ModItems.SILVER_INGOT, "Silver Ingot");
+        addItem(ModItems.RAW_SILVER, "Raw Silver");
+
+        addBlock(ModBlocks.TANTALUM_ORE, "Tantalum Ore");
+        addBlock(ModBlocks.DEEPSLATE_TANTALUM_ORE, "Deepslate Tantalum Ore");
+        addBlock(ModBlocks.NETHER_TANTALUM_ORE, "Nether Tantalum Ore");
+        addBlock(ModBlocks.END_TANTALUM_ORE, "End Tantalum Ore");
+        addBlock(ModBlocks.TANTALUM_BLOCK, "Block of Tantalum");
+        addBlock(ModBlocks.RAW_TANTALUM_BLOCK, "Block of Raw Tantalum");
+        addItem(ModItems.TANTALUM_INGOT, "Tantalum Ingot");
+        addItem(ModItems.RAW_TANTALUM, "Raw Tantalum");
+
+        addBlock(ModBlocks.THORIUM_ORE, "Thorium Ore");
+        addBlock(ModBlocks.DEEPSLATE_THORIUM_ORE, "Deepslate Thorium Ore");
+        addBlock(ModBlocks.NETHER_THORIUM_ORE, "Nether Thorium Ore");
+        addBlock(ModBlocks.END_THORIUM_ORE, "End Thorium Ore");
+        addBlock(ModBlocks.THORIUM_BLOCK, "Block of Thorium");
+        addBlock(ModBlocks.RAW_THORIUM_BLOCK, "Block of Raw Thorium");
+        addItem(ModItems.THORIUM_INGOT, "Thorium Ingot");
+        addItem(ModItems.RAW_THORIUM, "Raw Thorium");
+
+        addBlock(ModBlocks.TITANIUM_ORE, "Titanium Ore");
+        addBlock(ModBlocks.DEEPSLATE_TITANIUM_ORE, "Deepslate Titanium Ore");
+        addBlock(ModBlocks.NETHER_TITANIUM_ORE, "Nether Titanium Ore");
+        addBlock(ModBlocks.END_TITANIUM_ORE, "End Titanium Ore");
+        addBlock(ModBlocks.TITANIUM_BLOCK, "Block of Titanium");
+        addBlock(ModBlocks.RAW_TITANIUM_BLOCK, "Block of Raw Titanium");
+        addItem(ModItems.TITANIUM_INGOT, "Titanium Ingot");
+        addItem(ModItems.RAW_TITANIUM, "Raw Titanium");
+
+        addBlock(ModBlocks.TUNGSTEN_ORE, "Tungsten Ore");
+        addBlock(ModBlocks.DEEPSLATE_TUNGSTEN_ORE, "Deepslate Tungsten Ore");
+        addBlock(ModBlocks.NETHER_TUNGSTEN_ORE, "Nether Tungsten Ore");
+        addBlock(ModBlocks.END_TUNGSTEN_ORE, "End Tungsten Ore");
+        addBlock(ModBlocks.TUNGSTEN_BLOCK, "Block of Tungsten");
+        addBlock(ModBlocks.RAW_TUNGSTEN_BLOCK, "Block of Raw Tungsten");
+        addItem(ModItems.TUNGSTEN_INGOT, "Tungsten Ingot");
+        addItem(ModItems.RAW_TUNGSTEN, "Raw Tungsten");
+
+        addBlock(ModBlocks.URANIUM_ORE, "Uranium Ore");
+        addBlock(ModBlocks.DEEPSLATE_URANIUM_ORE, "Deepslate Uranium Ore");
+        addBlock(ModBlocks.NETHER_URANIUM_ORE, "Nether Uranium Ore");
+        addBlock(ModBlocks.END_URANIUM_ORE, "End Uranium Ore");
+        addBlock(ModBlocks.URANIUM_BLOCK, "Block of Uranium");
+        addBlock(ModBlocks.RAW_URANIUM_BLOCK, "Block of Raw Uranium");
+        addItem(ModItems.URANIUM_INGOT, "Uranium Ingot");
+        addItem(ModItems.RAW_URANIUM, "Raw Uranium");
+
+        addBlock(ModBlocks.ZINC_ORE, "Zinc Ore");
+        addBlock(ModBlocks.DEEPSLATE_ZINC_ORE, "Deepslate Zinc Ore");
+        addBlock(ModBlocks.NETHER_ZINC_ORE, "Nether Zinc Ore");
+        addBlock(ModBlocks.END_ZINC_ORE, "End Zinc Ore");
+        addBlock(ModBlocks.ZINC_BLOCK, "Block of Zinc");
+        addBlock(ModBlocks.RAW_ZINC_BLOCK, "Block of Raw Zinc");
+        addItem(ModItems.ZINC_INGOT, "Zinc Ingot");
+        addItem(ModItems.RAW_ZINC, "Raw Zinc");
+
+        addBlock(ModBlocks.ZIRCONIUM_ORE, "Zirconium Ore");
+        addBlock(ModBlocks.DEEPSLATE_ZIRCONIUM_ORE, "Deepslate Zirconium Ore");
+        addBlock(ModBlocks.NETHER_ZIRCONIUM_ORE, "Nether Zirconium Ore");
+        addBlock(ModBlocks.END_ZIRCONIUM_ORE, "End Zirconium Ore");
+        addBlock(ModBlocks.ZIRCONIUM_BLOCK, "Block of Zirconium");
+        addBlock(ModBlocks.RAW_ZIRCONIUM_BLOCK, "Block of Raw Zirconium");
+        addItem(ModItems.ZIRCONIUM_INGOT, "Zirconium Ingot");
+        addItem(ModItems.RAW_ZIRCONIUM, "Raw Zirconium");
     }
 }
