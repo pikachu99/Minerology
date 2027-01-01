@@ -19,9 +19,6 @@ import java.util.List;
 
 public final class ModPlacedFeatures {
 
-    public static final ResourceKey<PlacedFeature> TIN_ORE_OVERWORLD = key("tin_ore_overworld");
-    public static final ResourceKey<PlacedFeature> TIN_ORE_NETHER = key("tin_ore_nether");
-    public static final ResourceKey<PlacedFeature> TIN_ORE_END = key("tin_ore_end");
     public static final ResourceKey<PlacedFeature> ACTINIUM_ORE_OVERWORLD = key("actinium_ore_overworld");
     public static final ResourceKey<PlacedFeature> ACTINIUM_ORE_NETHER = key("actinium_ore_nether");
     public static final ResourceKey<PlacedFeature> ACTINIUM_ORE_END = key("actinium_ore_end");
@@ -58,9 +55,6 @@ public final class ModPlacedFeatures {
     public static final ResourceKey<PlacedFeature> MANGANESE_ORE_OVERWORLD = key("manganese_ore_overworld");
     public static final ResourceKey<PlacedFeature> MANGANESE_ORE_NETHER = key("manganese_ore_nether");
     public static final ResourceKey<PlacedFeature> MANGANESE_ORE_END = key("manganese_ore_end");
-    public static final ResourceKey<PlacedFeature> MERCURY_ORE_OVERWORLD = key("mercury_ore_overworld");
-    public static final ResourceKey<PlacedFeature> MERCURY_ORE_NETHER = key("mercury_ore_nether");
-    public static final ResourceKey<PlacedFeature> MERCURY_ORE_END = key("mercury_ore_end");
     public static final ResourceKey<PlacedFeature> NICKEL_ORE_OVERWORLD = key("nickel_ore_overworld");
     public static final ResourceKey<PlacedFeature> NICKEL_ORE_NETHER = key("nickel_ore_nether");
     public static final ResourceKey<PlacedFeature> NICKEL_ORE_END = key("nickel_ore_end");
@@ -70,12 +64,6 @@ public final class ModPlacedFeatures {
     public static final ResourceKey<PlacedFeature> PLATINUM_ORE_OVERWORLD = key("platinum_ore_overworld");
     public static final ResourceKey<PlacedFeature> PLATINUM_ORE_NETHER = key("platinum_ore_nether");
     public static final ResourceKey<PlacedFeature> PLATINUM_ORE_END = key("platinum_ore_end");
-    public static final ResourceKey<PlacedFeature> PLUTONIUM_ORE_OVERWORLD = key("plutonium_ore_overworld");
-    public static final ResourceKey<PlacedFeature> PLUTONIUM_ORE_NETHER = key("plutonium_ore_nether");
-    public static final ResourceKey<PlacedFeature> PLUTONIUM_ORE_END = key("plutonium_ore_end");
-    public static final ResourceKey<PlacedFeature> POLONIUM_ORE_OVERWORLD = key("polonium_ore_overworld");
-    public static final ResourceKey<PlacedFeature> POLONIUM_ORE_NETHER = key("polonium_ore_nether");
-    public static final ResourceKey<PlacedFeature> POLONIUM_ORE_END = key("polonium_ore_end");
     public static final ResourceKey<PlacedFeature> PROMETHIUM_ORE_OVERWORLD = key("promethium_ore_overworld");
     public static final ResourceKey<PlacedFeature> PROMETHIUM_ORE_NETHER = key("promethium_ore_nether");
     public static final ResourceKey<PlacedFeature> PROMETHIUM_ORE_END = key("promethium_ore_end");
@@ -94,6 +82,9 @@ public final class ModPlacedFeatures {
     public static final ResourceKey<PlacedFeature> THORIUM_ORE_OVERWORLD = key("thorium_ore_overworld");
     public static final ResourceKey<PlacedFeature> THORIUM_ORE_NETHER = key("thorium_ore_nether");
     public static final ResourceKey<PlacedFeature> THORIUM_ORE_END = key("thorium_ore_end");
+    public static final ResourceKey<PlacedFeature> TIN_ORE_OVERWORLD = key("tin_ore_overworld");
+    public static final ResourceKey<PlacedFeature> TIN_ORE_NETHER = key("tin_ore_nether");
+    public static final ResourceKey<PlacedFeature> TIN_ORE_END = key("tin_ore_end");
     public static final ResourceKey<PlacedFeature> TITANIUM_ORE_OVERWORLD = key("titanium_ore_overworld");
     public static final ResourceKey<PlacedFeature> TITANIUM_ORE_NETHER = key("titanium_ore_nether");
     public static final ResourceKey<PlacedFeature> TITANIUM_ORE_END = key("titanium_ore_end");
@@ -115,15 +106,6 @@ public final class ModPlacedFeatures {
     public static void bootstrap(BootstrapContext<PlacedFeature> context) {
         HolderGetter<ConfiguredFeature<?, ?>> configured = context.lookup(Registries.CONFIGURED_FEATURE);
 
-        register(context, TIN_ORE_OVERWORLD, configured.getOrThrow(ModConfiguredFeatures.TIN_ORE_OVERWORLD),
-                orePlacement(CountPlacement.of(12), HeightRangePlacement.triangle(VerticalAnchor.absolute(-24), VerticalAnchor.absolute(96))));
-
-        register(context, TIN_ORE_NETHER, configured.getOrThrow(ModConfiguredFeatures.TIN_ORE_NETHER),
-                orePlacement(CountPlacement.of(8), HeightRangePlacement.uniform(VerticalAnchor.absolute(10), VerticalAnchor.absolute(117))));
-
-        register(context, TIN_ORE_END, configured.getOrThrow(ModConfiguredFeatures.TIN_ORE_END),
-                orePlacement(CountPlacement.of(6), HeightRangePlacement.uniform(VerticalAnchor.absolute(16), VerticalAnchor.absolute(72))));
-
         registerMaterial(context, configured, "actinium");
         registerMaterial(context, configured, "aluminum");
         registerMaterial(context, configured, "antimony");
@@ -136,18 +118,16 @@ public final class ModPlacedFeatures {
         registerMaterial(context, configured, "lithium");
         registerMaterial(context, configured, "magnesium");
         registerMaterial(context, configured, "manganese");
-        registerMaterial(context, configured, "mercury");
         registerMaterial(context, configured, "nickel");
         registerMaterial(context, configured, "osmium");
         registerMaterial(context, configured, "platinum");
-        registerMaterial(context, configured, "plutonium");
-        registerMaterial(context, configured, "polonium");
         registerMaterial(context, configured, "promethium");
         registerMaterial(context, configured, "radium");
         registerMaterial(context, configured, "rhodium");
         registerMaterial(context, configured, "silver");
         registerMaterial(context, configured, "tantalum");
         registerMaterial(context, configured, "thorium");
+        registerMaterial(context, configured, "tin");
         registerMaterial(context, configured, "titanium");
         registerMaterial(context, configured, "tungsten");
         registerMaterial(context, configured, "uranium");

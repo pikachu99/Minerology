@@ -21,9 +21,6 @@ import java.util.List;
 
 public final class ModConfiguredFeatures {
 
-    public static final ResourceKey<ConfiguredFeature<?, ?>> TIN_ORE_OVERWORLD = key("tin_ore_overworld");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> TIN_ORE_NETHER = key("tin_ore_nether");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> TIN_ORE_END = key("tin_ore_end");
     public static final ResourceKey<ConfiguredFeature<?, ?>> ACTINIUM_ORE_OVERWORLD = key("actinium_ore_overworld");
     public static final ResourceKey<ConfiguredFeature<?, ?>> ACTINIUM_ORE_NETHER = key("actinium_ore_nether");
     public static final ResourceKey<ConfiguredFeature<?, ?>> ACTINIUM_ORE_END = key("actinium_ore_end");
@@ -60,9 +57,6 @@ public final class ModConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> MANGANESE_ORE_OVERWORLD = key("manganese_ore_overworld");
     public static final ResourceKey<ConfiguredFeature<?, ?>> MANGANESE_ORE_NETHER = key("manganese_ore_nether");
     public static final ResourceKey<ConfiguredFeature<?, ?>> MANGANESE_ORE_END = key("manganese_ore_end");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> MERCURY_ORE_OVERWORLD = key("mercury_ore_overworld");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> MERCURY_ORE_NETHER = key("mercury_ore_nether");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> MERCURY_ORE_END = key("mercury_ore_end");
     public static final ResourceKey<ConfiguredFeature<?, ?>> NICKEL_ORE_OVERWORLD = key("nickel_ore_overworld");
     public static final ResourceKey<ConfiguredFeature<?, ?>> NICKEL_ORE_NETHER = key("nickel_ore_nether");
     public static final ResourceKey<ConfiguredFeature<?, ?>> NICKEL_ORE_END = key("nickel_ore_end");
@@ -72,12 +66,6 @@ public final class ModConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> PLATINUM_ORE_OVERWORLD = key("platinum_ore_overworld");
     public static final ResourceKey<ConfiguredFeature<?, ?>> PLATINUM_ORE_NETHER = key("platinum_ore_nether");
     public static final ResourceKey<ConfiguredFeature<?, ?>> PLATINUM_ORE_END = key("platinum_ore_end");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> PLUTONIUM_ORE_OVERWORLD = key("plutonium_ore_overworld");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> PLUTONIUM_ORE_NETHER = key("plutonium_ore_nether");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> PLUTONIUM_ORE_END = key("plutonium_ore_end");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> POLONIUM_ORE_OVERWORLD = key("polonium_ore_overworld");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> POLONIUM_ORE_NETHER = key("polonium_ore_nether");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> POLONIUM_ORE_END = key("polonium_ore_end");
     public static final ResourceKey<ConfiguredFeature<?, ?>> PROMETHIUM_ORE_OVERWORLD = key("promethium_ore_overworld");
     public static final ResourceKey<ConfiguredFeature<?, ?>> PROMETHIUM_ORE_NETHER = key("promethium_ore_nether");
     public static final ResourceKey<ConfiguredFeature<?, ?>> PROMETHIUM_ORE_END = key("promethium_ore_end");
@@ -96,6 +84,9 @@ public final class ModConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> THORIUM_ORE_OVERWORLD = key("thorium_ore_overworld");
     public static final ResourceKey<ConfiguredFeature<?, ?>> THORIUM_ORE_NETHER = key("thorium_ore_nether");
     public static final ResourceKey<ConfiguredFeature<?, ?>> THORIUM_ORE_END = key("thorium_ore_end");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> TIN_ORE_OVERWORLD = key("tin_ore_overworld");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> TIN_ORE_NETHER = key("tin_ore_nether");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> TIN_ORE_END = key("tin_ore_end");
     public static final ResourceKey<ConfiguredFeature<?, ?>> TITANIUM_ORE_OVERWORLD = key("titanium_ore_overworld");
     public static final ResourceKey<ConfiguredFeature<?, ?>> TITANIUM_ORE_NETHER = key("titanium_ore_nether");
     public static final ResourceKey<ConfiguredFeature<?, ?>> TITANIUM_ORE_END = key("titanium_ore_end");
@@ -119,15 +110,6 @@ public final class ModConfiguredFeatures {
         RuleTest deepslateReplaceables = new TagMatchTest(BlockTags.DEEPSLATE_ORE_REPLACEABLES);
         RuleTest netherrackReplaceables = new BlockMatchTest(Blocks.NETHERRACK);
         RuleTest endStoneReplaceables = new BlockMatchTest(Blocks.END_STONE);
-
-        List<OreConfiguration.TargetBlockState> overworldTargets = List.of(
-                OreConfiguration.target(stoneReplaceables, ModBlocks.TIN_ORE.get().defaultBlockState()),
-                OreConfiguration.target(deepslateReplaceables, ModBlocks.DEEPSLATE_TIN_ORE.get().defaultBlockState())
-        );
-
-        register(context, TIN_ORE_OVERWORLD, Feature.ORE, new OreConfiguration(overworldTargets, 9));
-        register(context, TIN_ORE_NETHER, Feature.ORE, new OreConfiguration(netherrackReplaceables, ModBlocks.NETHER_TIN_ORE.get().defaultBlockState(), 8));
-        register(context, TIN_ORE_END, Feature.ORE, new OreConfiguration(endStoneReplaceables, ModBlocks.END_TIN_ORE.get().defaultBlockState(), 7));
 
         registerMaterial(context, ModBlocks.ACTINIUM_ORE, ModBlocks.DEEPSLATE_ACTINIUM_ORE, ModBlocks.NETHER_ACTINIUM_ORE, ModBlocks.END_ACTINIUM_ORE,
                 ACTINIUM_ORE_OVERWORLD, ACTINIUM_ORE_NETHER, ACTINIUM_ORE_END, stoneReplaceables, deepslateReplaceables, netherrackReplaceables, endStoneReplaceables);
@@ -153,18 +135,12 @@ public final class ModConfiguredFeatures {
                 MAGNESIUM_ORE_OVERWORLD, MAGNESIUM_ORE_NETHER, MAGNESIUM_ORE_END, stoneReplaceables, deepslateReplaceables, netherrackReplaceables, endStoneReplaceables);
         registerMaterial(context, ModBlocks.MANGANESE_ORE, ModBlocks.DEEPSLATE_MANGANESE_ORE, ModBlocks.NETHER_MANGANESE_ORE, ModBlocks.END_MANGANESE_ORE,
                 MANGANESE_ORE_OVERWORLD, MANGANESE_ORE_NETHER, MANGANESE_ORE_END, stoneReplaceables, deepslateReplaceables, netherrackReplaceables, endStoneReplaceables);
-        registerMaterial(context, ModBlocks.MERCURY_ORE, ModBlocks.DEEPSLATE_MERCURY_ORE, ModBlocks.NETHER_MERCURY_ORE, ModBlocks.END_MERCURY_ORE,
-                MERCURY_ORE_OVERWORLD, MERCURY_ORE_NETHER, MERCURY_ORE_END, stoneReplaceables, deepslateReplaceables, netherrackReplaceables, endStoneReplaceables);
         registerMaterial(context, ModBlocks.NICKEL_ORE, ModBlocks.DEEPSLATE_NICKEL_ORE, ModBlocks.NETHER_NICKEL_ORE, ModBlocks.END_NICKEL_ORE,
                 NICKEL_ORE_OVERWORLD, NICKEL_ORE_NETHER, NICKEL_ORE_END, stoneReplaceables, deepslateReplaceables, netherrackReplaceables, endStoneReplaceables);
         registerMaterial(context, ModBlocks.OSMIUM_ORE, ModBlocks.DEEPSLATE_OSMIUM_ORE, ModBlocks.NETHER_OSMIUM_ORE, ModBlocks.END_OSMIUM_ORE,
                 OSMIUM_ORE_OVERWORLD, OSMIUM_ORE_NETHER, OSMIUM_ORE_END, stoneReplaceables, deepslateReplaceables, netherrackReplaceables, endStoneReplaceables);
         registerMaterial(context, ModBlocks.PLATINUM_ORE, ModBlocks.DEEPSLATE_PLATINUM_ORE, ModBlocks.NETHER_PLATINUM_ORE, ModBlocks.END_PLATINUM_ORE,
                 PLATINUM_ORE_OVERWORLD, PLATINUM_ORE_NETHER, PLATINUM_ORE_END, stoneReplaceables, deepslateReplaceables, netherrackReplaceables, endStoneReplaceables);
-        registerMaterial(context, ModBlocks.PLUTONIUM_ORE, ModBlocks.DEEPSLATE_PLUTONIUM_ORE, ModBlocks.NETHER_PLUTONIUM_ORE, ModBlocks.END_PLUTONIUM_ORE,
-                PLUTONIUM_ORE_OVERWORLD, PLUTONIUM_ORE_NETHER, PLUTONIUM_ORE_END, stoneReplaceables, deepslateReplaceables, netherrackReplaceables, endStoneReplaceables);
-        registerMaterial(context, ModBlocks.POLONIUM_ORE, ModBlocks.DEEPSLATE_POLONIUM_ORE, ModBlocks.NETHER_POLONIUM_ORE, ModBlocks.END_POLONIUM_ORE,
-                POLONIUM_ORE_OVERWORLD, POLONIUM_ORE_NETHER, POLONIUM_ORE_END, stoneReplaceables, deepslateReplaceables, netherrackReplaceables, endStoneReplaceables);
         registerMaterial(context, ModBlocks.PROMETHIUM_ORE, ModBlocks.DEEPSLATE_PROMETHIUM_ORE, ModBlocks.NETHER_PROMETHIUM_ORE, ModBlocks.END_PROMETHIUM_ORE,
                 PROMETHIUM_ORE_OVERWORLD, PROMETHIUM_ORE_NETHER, PROMETHIUM_ORE_END, stoneReplaceables, deepslateReplaceables, netherrackReplaceables, endStoneReplaceables);
         registerMaterial(context, ModBlocks.RADIUM_ORE, ModBlocks.DEEPSLATE_RADIUM_ORE, ModBlocks.NETHER_RADIUM_ORE, ModBlocks.END_RADIUM_ORE,
@@ -177,6 +153,8 @@ public final class ModConfiguredFeatures {
                 TANTALUM_ORE_OVERWORLD, TANTALUM_ORE_NETHER, TANTALUM_ORE_END, stoneReplaceables, deepslateReplaceables, netherrackReplaceables, endStoneReplaceables);
         registerMaterial(context, ModBlocks.THORIUM_ORE, ModBlocks.DEEPSLATE_THORIUM_ORE, ModBlocks.NETHER_THORIUM_ORE, ModBlocks.END_THORIUM_ORE,
                 THORIUM_ORE_OVERWORLD, THORIUM_ORE_NETHER, THORIUM_ORE_END, stoneReplaceables, deepslateReplaceables, netherrackReplaceables, endStoneReplaceables);
+        registerMaterial(context, ModBlocks.TIN_ORE, ModBlocks.DEEPSLATE_TIN_ORE, ModBlocks.NETHER_TIN_ORE, ModBlocks.END_TIN_ORE,
+                TIN_ORE_OVERWORLD, TIN_ORE_NETHER, TIN_ORE_END, stoneReplaceables, deepslateReplaceables, netherrackReplaceables, endStoneReplaceables);
         registerMaterial(context, ModBlocks.TITANIUM_ORE, ModBlocks.DEEPSLATE_TITANIUM_ORE, ModBlocks.NETHER_TITANIUM_ORE, ModBlocks.END_TITANIUM_ORE,
                 TITANIUM_ORE_OVERWORLD, TITANIUM_ORE_NETHER, TITANIUM_ORE_END, stoneReplaceables, deepslateReplaceables, netherrackReplaceables, endStoneReplaceables);
         registerMaterial(context, ModBlocks.TUNGSTEN_ORE, ModBlocks.DEEPSLATE_TUNGSTEN_ORE, ModBlocks.NETHER_TUNGSTEN_ORE, ModBlocks.END_TUNGSTEN_ORE,

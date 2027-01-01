@@ -3,6 +3,7 @@ package com.theredinventor.minerology.datagen;
 import com.theredinventor.minerology.Minerology;
 import com.theredinventor.minerology.worldgen.ModBiomeModifiers;
 import com.theredinventor.minerology.worldgen.ModConfiguredFeatures;
+import com.theredinventor.minerology.worldgen.ModDamageTypes;
 import com.theredinventor.minerology.worldgen.ModPlacedFeatures;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.RegistrySetBuilder;
@@ -35,6 +36,7 @@ public final class DataGenerators {
         // 1. Datapack builtin entries (worldgen, configured/placed features, biome modifiers, dimensions, damage types).
         RegistrySetBuilder registryBuilder = new RegistrySetBuilder();
         registryBuilder
+                .add(Registries.DAMAGE_TYPE, ModDamageTypes::bootstrap)
                 .add(Registries.CONFIGURED_FEATURE, ModConfiguredFeatures::bootstrap)
                 .add(Registries.PLACED_FEATURE, ModPlacedFeatures::bootstrap)
                 .add(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ModBiomeModifiers::bootstrap);

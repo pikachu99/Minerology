@@ -10,25 +10,7 @@ public final class ModItems {
     public static final DeferredRegister.Items ITEMS =
             DeferredRegister.createItems(Minerology.MODID);
 
-    public static final DeferredItem<Item> RAW_TIN = ITEMS.register(
-            "raw_tin",
-            () -> new Item(new Item.Properties())
-    );
-
-    public static final DeferredItem<Item> TIN_INGOT = ITEMS.register(
-            "tin_ingot",
-            () -> new Item(new Item.Properties())
-    );
-
-    public static final DeferredItem<Item> TIN_NUGGET = ITEMS.register(
-            "tin_nugget",
-            () -> new Item(new Item.Properties())
-    );
-
-    public static final DeferredItem<Item> PEARL = ITEMS.register(
-            "pearl",
-            () -> new Item(new Item.Properties())
-    );
+    public static final DeferredItem<Item> PEARL = ITEMS.register("pearl", () -> new Item(new Item.Properties()));
 
     public static final DeferredItem<Item> RAW_ACTINIUM = ITEMS.register("raw_actinium", () -> new Item(new Item.Properties()));
     public static final DeferredItem<Item> ACTINIUM_INGOT = ITEMS.register("actinium_ingot", () -> new Item(new Item.Properties()));
@@ -54,17 +36,13 @@ public final class ModItems {
     public static final DeferredItem<Item> MAGNESIUM_INGOT = ITEMS.register("magnesium_ingot", () -> new Item(new Item.Properties()));
     public static final DeferredItem<Item> RAW_MANGANESE = ITEMS.register("raw_manganese", () -> new Item(new Item.Properties()));
     public static final DeferredItem<Item> MANGANESE_INGOT = ITEMS.register("manganese_ingot", () -> new Item(new Item.Properties()));
-    public static final DeferredItem<Item> RAW_MERCURY = ITEMS.register("raw_mercury", () -> new Item(new Item.Properties()));
-    public static final DeferredItem<Item> MERCURY_INGOT = ITEMS.register("mercury_ingot", () -> new Item(new Item.Properties()));
     public static final DeferredItem<Item> RAW_NICKEL = ITEMS.register("raw_nickel", () -> new Item(new Item.Properties()));
     public static final DeferredItem<Item> NICKEL_INGOT = ITEMS.register("nickel_ingot", () -> new Item(new Item.Properties()));
     public static final DeferredItem<Item> RAW_OSMIUM = ITEMS.register("raw_osmium", () -> new Item(new Item.Properties()));
     public static final DeferredItem<Item> OSMIUM_INGOT = ITEMS.register("osmium_ingot", () -> new Item(new Item.Properties()));
     public static final DeferredItem<Item> RAW_PLATINUM = ITEMS.register("raw_platinum", () -> new Item(new Item.Properties()));
     public static final DeferredItem<Item> PLATINUM_INGOT = ITEMS.register("platinum_ingot", () -> new Item(new Item.Properties()));
-    public static final DeferredItem<Item> RAW_PLUTONIUM = ITEMS.register("raw_plutonium", () -> new Item(new Item.Properties()));
     public static final DeferredItem<Item> PLUTONIUM_INGOT = ITEMS.register("plutonium_ingot", () -> new Item(new Item.Properties()));
-    public static final DeferredItem<Item> RAW_POLONIUM = ITEMS.register("raw_polonium", () -> new Item(new Item.Properties()));
     public static final DeferredItem<Item> POLONIUM_INGOT = ITEMS.register("polonium_ingot", () -> new Item(new Item.Properties()));
     public static final DeferredItem<Item> RAW_PROMETHIUM = ITEMS.register("raw_promethium", () -> new Item(new Item.Properties()));
     public static final DeferredItem<Item> PROMETHIUM_INGOT = ITEMS.register("promethium_ingot", () -> new Item(new Item.Properties()));
@@ -78,6 +56,9 @@ public final class ModItems {
     public static final DeferredItem<Item> TANTALUM_INGOT = ITEMS.register("tantalum_ingot", () -> new Item(new Item.Properties()));
     public static final DeferredItem<Item> RAW_THORIUM = ITEMS.register("raw_thorium", () -> new Item(new Item.Properties()));
     public static final DeferredItem<Item> THORIUM_INGOT = ITEMS.register("thorium_ingot", () -> new Item(new Item.Properties()));
+    public static final DeferredItem<Item> RAW_TIN = ITEMS.register("raw_tin", () -> new Item(new Item.Properties()));
+    public static final DeferredItem<Item> TIN_INGOT = ITEMS.register("tin_ingot", () -> new Item(new Item.Properties()));
+    public static final DeferredItem<Item> TIN_NUGGET = ITEMS.register("tin_nugget", () -> new Item(new Item.Properties()));
     public static final DeferredItem<Item> RAW_TITANIUM = ITEMS.register("raw_titanium", () -> new Item(new Item.Properties()));
     public static final DeferredItem<Item> TITANIUM_INGOT = ITEMS.register("titanium_ingot", () -> new Item(new Item.Properties()));
     public static final DeferredItem<Item> RAW_TUNGSTEN = ITEMS.register("raw_tungsten", () -> new Item(new Item.Properties()));

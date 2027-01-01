@@ -16,16 +16,10 @@ public class ModLanguageProvider extends LanguageProvider {
         // Add translations here.
         add("creativetab." + Minerology.MODID + ".minerology", "Minerology");
 
-        addBlock(ModBlocks.TIN_ORE, "Tin Ore");
-        addBlock(ModBlocks.DEEPSLATE_TIN_ORE, "Deepslate Tin Ore");
-        addBlock(ModBlocks.NETHER_TIN_ORE, "Nether Tin Ore");
-        addBlock(ModBlocks.END_TIN_ORE, "End Tin Ore");
-        addBlock(ModBlocks.RAW_TIN_BLOCK, "Block of Raw Tin");
-        addBlock(ModBlocks.TIN_BLOCK, "Block of Tin");
+        add("effect.minerology.radiation", "Radiation");
+        add("death.attack.radiation", "%1$s succumbed to radiation poisoning");
+        add("death.attack.radiation.player", "%1$s succumbed to radiation poisoning while fighting %2$s");
 
-        addItem(ModItems.RAW_TIN, "Raw Tin");
-        addItem(ModItems.TIN_INGOT, "Tin Ingot");
-        addItem(ModItems.TIN_NUGGET, "Tin Nugget");
         addItem(ModItems.PEARL, "Pearl");
 
         addBlock(ModBlocks.ACTINIUM_ORE, "Actinium Ore");
@@ -136,15 +130,6 @@ public class ModLanguageProvider extends LanguageProvider {
         addItem(ModItems.MANGANESE_INGOT, "Manganese Ingot");
         addItem(ModItems.RAW_MANGANESE, "Raw Manganese");
 
-        addBlock(ModBlocks.MERCURY_ORE, "Mercury Ore");
-        addBlock(ModBlocks.DEEPSLATE_MERCURY_ORE, "Deepslate Mercury Ore");
-        addBlock(ModBlocks.NETHER_MERCURY_ORE, "Nether Mercury Ore");
-        addBlock(ModBlocks.END_MERCURY_ORE, "End Mercury Ore");
-        addBlock(ModBlocks.MERCURY_BLOCK, "Block of Mercury");
-        addBlock(ModBlocks.RAW_MERCURY_BLOCK, "Block of Raw Mercury");
-        addItem(ModItems.MERCURY_INGOT, "Mercury Ingot");
-        addItem(ModItems.RAW_MERCURY, "Raw Mercury");
-
         addBlock(ModBlocks.NICKEL_ORE, "Nickel Ore");
         addBlock(ModBlocks.DEEPSLATE_NICKEL_ORE, "Deepslate Nickel Ore");
         addBlock(ModBlocks.NETHER_NICKEL_ORE, "Nether Nickel Ore");
@@ -172,23 +157,11 @@ public class ModLanguageProvider extends LanguageProvider {
         addItem(ModItems.PLATINUM_INGOT, "Platinum Ingot");
         addItem(ModItems.RAW_PLATINUM, "Raw Platinum");
 
-        addBlock(ModBlocks.PLUTONIUM_ORE, "Plutonium Ore");
-        addBlock(ModBlocks.DEEPSLATE_PLUTONIUM_ORE, "Deepslate Plutonium Ore");
-        addBlock(ModBlocks.NETHER_PLUTONIUM_ORE, "Nether Plutonium Ore");
-        addBlock(ModBlocks.END_PLUTONIUM_ORE, "End Plutonium Ore");
         addBlock(ModBlocks.PLUTONIUM_BLOCK, "Block of Plutonium");
-        addBlock(ModBlocks.RAW_PLUTONIUM_BLOCK, "Block of Raw Plutonium");
         addItem(ModItems.PLUTONIUM_INGOT, "Plutonium Ingot");
-        addItem(ModItems.RAW_PLUTONIUM, "Raw Plutonium");
 
-        addBlock(ModBlocks.POLONIUM_ORE, "Polonium Ore");
-        addBlock(ModBlocks.DEEPSLATE_POLONIUM_ORE, "Deepslate Polonium Ore");
-        addBlock(ModBlocks.NETHER_POLONIUM_ORE, "Nether Polonium Ore");
-        addBlock(ModBlocks.END_POLONIUM_ORE, "End Polonium Ore");
         addBlock(ModBlocks.POLONIUM_BLOCK, "Block of Polonium");
-        addBlock(ModBlocks.RAW_POLONIUM_BLOCK, "Block of Raw Polonium");
         addItem(ModItems.POLONIUM_INGOT, "Polonium Ingot");
-        addItem(ModItems.RAW_POLONIUM, "Raw Polonium");
 
         addBlock(ModBlocks.PROMETHIUM_ORE, "Promethium Ore");
         addBlock(ModBlocks.DEEPSLATE_PROMETHIUM_ORE, "Deepslate Promethium Ore");
@@ -243,6 +216,16 @@ public class ModLanguageProvider extends LanguageProvider {
         addBlock(ModBlocks.RAW_THORIUM_BLOCK, "Block of Raw Thorium");
         addItem(ModItems.THORIUM_INGOT, "Thorium Ingot");
         addItem(ModItems.RAW_THORIUM, "Raw Thorium");
+
+        addBlock(ModBlocks.TIN_ORE, "Tin Ore");
+        addBlock(ModBlocks.DEEPSLATE_TIN_ORE, "Deepslate Tin Ore");
+        addBlock(ModBlocks.NETHER_TIN_ORE, "Nether Tin Ore");
+        addBlock(ModBlocks.END_TIN_ORE, "End Tin Ore");
+        addBlock(ModBlocks.RAW_TIN_BLOCK, "Block of Raw Tin");
+        addBlock(ModBlocks.TIN_BLOCK, "Block of Tin");
+        addItem(ModItems.RAW_TIN, "Raw Tin");
+        addItem(ModItems.TIN_INGOT, "Tin Ingot");
+        addItem(ModItems.TIN_NUGGET, "Tin Nugget");
 
         addBlock(ModBlocks.TITANIUM_ORE, "Titanium Ore");
         addBlock(ModBlocks.DEEPSLATE_TITANIUM_ORE, "Deepslate Titanium Ore");

@@ -1,6 +1,7 @@
 package com.theredinventor.minerology.datagen;
 
 import com.theredinventor.minerology.Minerology;
+import com.theredinventor.minerology.registry.ModItemTags;
 import com.theredinventor.minerology.registry.ModItems;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
@@ -18,13 +19,6 @@ import java.util.concurrent.CompletableFuture;
 
 public class ModItemTagsProvider extends ItemTagsProvider {
 
-    public static final TagKey<Item> C_INGOTS_TIN = cTag("ingots/tin");
-    public static final TagKey<Item> C_NUGGET_TIN = cTag("nuggets/tin");
-    public static final TagKey<Item> C_ORES_TIN = cTag("ores/tin");
-    public static final TagKey<Item> C_ORES_DEEPSLATE_TIN = cTag("ores/deepslate_tin");
-    public static final TagKey<Item> C_RAW_MATERIALS_TIN = cTag("raw_materials/tin");
-    public static final TagKey<Item> C_BLOCK_RAW_TIN = cTag("storage_blocks/raw_tin");
-    public static final TagKey<Item> C_BLOCK_TIN = cTag("storage_blocks/tin");
     public static final TagKey<Item> C_INGOTS_ACTINIUM = cTag("ingots/actinium");
     public static final TagKey<Item> C_RAW_MATERIALS_ACTINIUM = cTag("raw_materials/actinium");
     public static final TagKey<Item> C_BLOCK_RAW_ACTINIUM = cTag("storage_blocks/raw_actinium");
@@ -73,10 +67,6 @@ public class ModItemTagsProvider extends ItemTagsProvider {
     public static final TagKey<Item> C_RAW_MATERIALS_MANGANESE = cTag("raw_materials/manganese");
     public static final TagKey<Item> C_BLOCK_RAW_MANGANESE = cTag("storage_blocks/raw_manganese");
     public static final TagKey<Item> C_BLOCK_MANGANESE = cTag("storage_blocks/manganese");
-    public static final TagKey<Item> C_INGOTS_MERCURY = cTag("ingots/mercury");
-    public static final TagKey<Item> C_RAW_MATERIALS_MERCURY = cTag("raw_materials/mercury");
-    public static final TagKey<Item> C_BLOCK_RAW_MERCURY = cTag("storage_blocks/raw_mercury");
-    public static final TagKey<Item> C_BLOCK_MERCURY = cTag("storage_blocks/mercury");
     public static final TagKey<Item> C_INGOTS_NICKEL = cTag("ingots/nickel");
     public static final TagKey<Item> C_RAW_MATERIALS_NICKEL = cTag("raw_materials/nickel");
     public static final TagKey<Item> C_BLOCK_RAW_NICKEL = cTag("storage_blocks/raw_nickel");
@@ -90,12 +80,8 @@ public class ModItemTagsProvider extends ItemTagsProvider {
     public static final TagKey<Item> C_BLOCK_RAW_PLATINUM = cTag("storage_blocks/raw_platinum");
     public static final TagKey<Item> C_BLOCK_PLATINUM = cTag("storage_blocks/platinum");
     public static final TagKey<Item> C_INGOTS_PLUTONIUM = cTag("ingots/plutonium");
-    public static final TagKey<Item> C_RAW_MATERIALS_PLUTONIUM = cTag("raw_materials/plutonium");
-    public static final TagKey<Item> C_BLOCK_RAW_PLUTONIUM = cTag("storage_blocks/raw_plutonium");
     public static final TagKey<Item> C_BLOCK_PLUTONIUM = cTag("storage_blocks/plutonium");
     public static final TagKey<Item> C_INGOTS_POLONIUM = cTag("ingots/polonium");
-    public static final TagKey<Item> C_RAW_MATERIALS_POLONIUM = cTag("raw_materials/polonium");
-    public static final TagKey<Item> C_BLOCK_RAW_POLONIUM = cTag("storage_blocks/raw_polonium");
     public static final TagKey<Item> C_BLOCK_POLONIUM = cTag("storage_blocks/polonium");
     public static final TagKey<Item> C_INGOTS_PROMETHIUM = cTag("ingots/promethium");
     public static final TagKey<Item> C_RAW_MATERIALS_PROMETHIUM = cTag("raw_materials/promethium");
@@ -121,6 +107,13 @@ public class ModItemTagsProvider extends ItemTagsProvider {
     public static final TagKey<Item> C_RAW_MATERIALS_THORIUM = cTag("raw_materials/thorium");
     public static final TagKey<Item> C_BLOCK_RAW_THORIUM = cTag("storage_blocks/raw_thorium");
     public static final TagKey<Item> C_BLOCK_THORIUM = cTag("storage_blocks/thorium");
+    public static final TagKey<Item> C_INGOTS_TIN = cTag("ingots/tin");
+    public static final TagKey<Item> C_NUGGET_TIN = cTag("nuggets/tin");
+    public static final TagKey<Item> C_ORES_TIN = cTag("ores/tin");
+    public static final TagKey<Item> C_ORES_DEEPSLATE_TIN = cTag("ores/deepslate_tin");
+    public static final TagKey<Item> C_RAW_MATERIALS_TIN = cTag("raw_materials/tin");
+    public static final TagKey<Item> C_BLOCK_RAW_TIN = cTag("storage_blocks/raw_tin");
+    public static final TagKey<Item> C_BLOCK_TIN = cTag("storage_blocks/tin");
     public static final TagKey<Item> C_INGOTS_TITANIUM = cTag("ingots/titanium");
     public static final TagKey<Item> C_RAW_MATERIALS_TITANIUM = cTag("raw_materials/titanium");
     public static final TagKey<Item> C_BLOCK_RAW_TITANIUM = cTag("storage_blocks/raw_titanium");
@@ -153,10 +146,6 @@ public class ModItemTagsProvider extends ItemTagsProvider {
 
     @Override
     protected void addTags(HolderLookup.Provider provider) {
-        copy(ModBlockTagsProvider.C_ORES_TIN, C_ORES_TIN);
-        copy(ModBlockTagsProvider.C_ORES_DEEPSLATE_TIN, C_ORES_DEEPSLATE_TIN);
-        copy(ModBlockTagsProvider.C_BLOCK_RAW_TIN, C_BLOCK_RAW_TIN);
-        copy(ModBlockTagsProvider.C_BLOCK_TIN, C_BLOCK_TIN);
         copy(ModBlockTagsProvider.C_ORES_ACTINIUM, cTag("ores/actinium"));
         copy(ModBlockTagsProvider.C_ORES_DEEPSLATE_ACTINIUM, cTag("ores/deepslate_actinium"));
         copy(ModBlockTagsProvider.C_BLOCK_RAW_ACTINIUM, C_BLOCK_RAW_ACTINIUM);
@@ -205,10 +194,6 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         copy(ModBlockTagsProvider.C_ORES_DEEPSLATE_MANGANESE, cTag("ores/deepslate_manganese"));
         copy(ModBlockTagsProvider.C_BLOCK_RAW_MANGANESE, C_BLOCK_RAW_MANGANESE);
         copy(ModBlockTagsProvider.C_BLOCK_MANGANESE, C_BLOCK_MANGANESE);
-        copy(ModBlockTagsProvider.C_ORES_MERCURY, cTag("ores/mercury"));
-        copy(ModBlockTagsProvider.C_ORES_DEEPSLATE_MERCURY, cTag("ores/deepslate_mercury"));
-        copy(ModBlockTagsProvider.C_BLOCK_RAW_MERCURY, C_BLOCK_RAW_MERCURY);
-        copy(ModBlockTagsProvider.C_BLOCK_MERCURY, C_BLOCK_MERCURY);
         copy(ModBlockTagsProvider.C_ORES_NICKEL, cTag("ores/nickel"));
         copy(ModBlockTagsProvider.C_ORES_DEEPSLATE_NICKEL, cTag("ores/deepslate_nickel"));
         copy(ModBlockTagsProvider.C_BLOCK_RAW_NICKEL, C_BLOCK_RAW_NICKEL);
@@ -221,13 +206,7 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         copy(ModBlockTagsProvider.C_ORES_DEEPSLATE_PLATINUM, cTag("ores/deepslate_platinum"));
         copy(ModBlockTagsProvider.C_BLOCK_RAW_PLATINUM, C_BLOCK_RAW_PLATINUM);
         copy(ModBlockTagsProvider.C_BLOCK_PLATINUM, C_BLOCK_PLATINUM);
-        copy(ModBlockTagsProvider.C_ORES_PLUTONIUM, cTag("ores/plutonium"));
-        copy(ModBlockTagsProvider.C_ORES_DEEPSLATE_PLUTONIUM, cTag("ores/deepslate_plutonium"));
-        copy(ModBlockTagsProvider.C_BLOCK_RAW_PLUTONIUM, C_BLOCK_RAW_PLUTONIUM);
         copy(ModBlockTagsProvider.C_BLOCK_PLUTONIUM, C_BLOCK_PLUTONIUM);
-        copy(ModBlockTagsProvider.C_ORES_POLONIUM, cTag("ores/polonium"));
-        copy(ModBlockTagsProvider.C_ORES_DEEPSLATE_POLONIUM, cTag("ores/deepslate_polonium"));
-        copy(ModBlockTagsProvider.C_BLOCK_RAW_POLONIUM, C_BLOCK_RAW_POLONIUM);
         copy(ModBlockTagsProvider.C_BLOCK_POLONIUM, C_BLOCK_POLONIUM);
         copy(ModBlockTagsProvider.C_ORES_PROMETHIUM, cTag("ores/promethium"));
         copy(ModBlockTagsProvider.C_ORES_DEEPSLATE_PROMETHIUM, cTag("ores/deepslate_promethium"));
@@ -253,6 +232,10 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         copy(ModBlockTagsProvider.C_ORES_DEEPSLATE_THORIUM, cTag("ores/deepslate_thorium"));
         copy(ModBlockTagsProvider.C_BLOCK_RAW_THORIUM, C_BLOCK_RAW_THORIUM);
         copy(ModBlockTagsProvider.C_BLOCK_THORIUM, C_BLOCK_THORIUM);
+        copy(ModBlockTagsProvider.C_ORES_TIN, C_ORES_TIN);
+        copy(ModBlockTagsProvider.C_ORES_DEEPSLATE_TIN, C_ORES_DEEPSLATE_TIN);
+        copy(ModBlockTagsProvider.C_BLOCK_RAW_TIN, C_BLOCK_RAW_TIN);
+        copy(ModBlockTagsProvider.C_BLOCK_TIN, C_BLOCK_TIN);
         copy(ModBlockTagsProvider.C_ORES_TITANIUM, cTag("ores/titanium"));
         copy(ModBlockTagsProvider.C_ORES_DEEPSLATE_TITANIUM, cTag("ores/deepslate_titanium"));
         copy(ModBlockTagsProvider.C_BLOCK_RAW_TITANIUM, C_BLOCK_RAW_TITANIUM);
@@ -274,8 +257,6 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         copy(ModBlockTagsProvider.C_BLOCK_RAW_ZIRCONIUM, C_BLOCK_RAW_ZIRCONIUM);
         copy(ModBlockTagsProvider.C_BLOCK_ZIRCONIUM, C_BLOCK_ZIRCONIUM);
 
-        tag(C_INGOTS_TIN).add(ModItems.TIN_INGOT.get());
-        tag(C_NUGGET_TIN).add(ModItems.TIN_NUGGET.get());
         tag(C_INGOTS_ACTINIUM).add(ModItems.ACTINIUM_INGOT.get());
         tag(C_RAW_MATERIALS_ACTINIUM).add(ModItems.RAW_ACTINIUM.get());
         tag(C_INGOTS_ALUMINUM).add(ModItems.ALUMINUM_INGOT.get());
@@ -300,8 +281,6 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         tag(C_RAW_MATERIALS_MAGNESIUM).add(ModItems.RAW_MAGNESIUM.get());
         tag(C_INGOTS_MANGANESE).add(ModItems.MANGANESE_INGOT.get());
         tag(C_RAW_MATERIALS_MANGANESE).add(ModItems.RAW_MANGANESE.get());
-        tag(C_INGOTS_MERCURY).add(ModItems.MERCURY_INGOT.get());
-        tag(C_RAW_MATERIALS_MERCURY).add(ModItems.RAW_MERCURY.get());
         tag(C_INGOTS_NICKEL).add(ModItems.NICKEL_INGOT.get());
         tag(C_RAW_MATERIALS_NICKEL).add(ModItems.RAW_NICKEL.get());
         tag(C_INGOTS_OSMIUM).add(ModItems.OSMIUM_INGOT.get());
@@ -309,9 +288,7 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         tag(C_INGOTS_PLATINUM).add(ModItems.PLATINUM_INGOT.get());
         tag(C_RAW_MATERIALS_PLATINUM).add(ModItems.RAW_PLATINUM.get());
         tag(C_INGOTS_PLUTONIUM).add(ModItems.PLUTONIUM_INGOT.get());
-        tag(C_RAW_MATERIALS_PLUTONIUM).add(ModItems.RAW_PLUTONIUM.get());
         tag(C_INGOTS_POLONIUM).add(ModItems.POLONIUM_INGOT.get());
-        tag(C_RAW_MATERIALS_POLONIUM).add(ModItems.RAW_POLONIUM.get());
         tag(C_INGOTS_PROMETHIUM).add(ModItems.PROMETHIUM_INGOT.get());
         tag(C_RAW_MATERIALS_PROMETHIUM).add(ModItems.RAW_PROMETHIUM.get());
         tag(C_INGOTS_RADIUM).add(ModItems.RADIUM_INGOT.get());
@@ -324,6 +301,9 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         tag(C_RAW_MATERIALS_TANTALUM).add(ModItems.RAW_TANTALUM.get());
         tag(C_INGOTS_THORIUM).add(ModItems.THORIUM_INGOT.get());
         tag(C_RAW_MATERIALS_THORIUM).add(ModItems.RAW_THORIUM.get());
+        tag(C_INGOTS_TIN).add(ModItems.TIN_INGOT.get());
+        tag(C_NUGGET_TIN).add(ModItems.TIN_NUGGET.get());
+        tag(C_RAW_MATERIALS_TIN).add(ModItems.RAW_TIN.get());
         tag(C_INGOTS_TITANIUM).add(ModItems.TITANIUM_INGOT.get());
         tag(C_RAW_MATERIALS_TITANIUM).add(ModItems.RAW_TITANIUM.get());
         tag(C_INGOTS_TUNGSTEN).add(ModItems.TUNGSTEN_INGOT.get());
@@ -336,6 +316,7 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         tag(C_RAW_MATERIALS_ZIRCONIUM).add(ModItems.RAW_ZIRCONIUM.get());
 
         tag(ItemTags.TRIM_MATERIALS);
+        tag(ModItemTags.RADIOACTIVE);
     }
 
     private static TagKey<Item> cTag(String path) {

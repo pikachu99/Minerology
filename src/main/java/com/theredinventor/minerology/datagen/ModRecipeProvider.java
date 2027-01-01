@@ -15,45 +15,12 @@ import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
 public class ModRecipeProvider extends RecipeProvider {
-    private static final List<ItemLike> TIN_SMELTABLES = List.of(
-            ModBlocks.TIN_ORE.get(),
-            ModBlocks.DEEPSLATE_TIN_ORE.get(),
-            ModBlocks.NETHER_TIN_ORE.get(),
-            ModBlocks.END_TIN_ORE.get()
-    );
     public ModRecipeProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
         super(output, registries);
     }
 
     @Override
     protected void buildRecipes(RecipeOutput output) {
-        // Smelting & blasting
-        registerOreCooking(output, ModItems.RAW_TIN.get(), ModItems.TIN_INGOT.get(), 0.7F, 200, 100, "tin_ingot");
-        registerOreCooking(output, ModBlocks.TIN_ORE.get(), ModItems.TIN_INGOT.get(), 0.7F, 200, 100, "tin_ingot");
-        registerOreCooking(output, ModBlocks.DEEPSLATE_TIN_ORE.get(), ModItems.TIN_INGOT.get(), 0.7F, 200, 100, "tin_ingot");
-        registerOreCooking(output, ModBlocks.NETHER_TIN_ORE.get(), ModItems.TIN_INGOT.get(), 0.7F, 200, 100, "tin_ingot");
-        registerOreCooking(output, ModBlocks.END_TIN_ORE.get(), ModItems.TIN_INGOT.get(), 0.7F, 200, 100, "tin_ingot");
-
-        // 3x3 packing & unpacking
-        storageBlockRecipes(
-                output,
-                ModItemTagsProvider.C_INGOTS_TIN,
-                ModItems.TIN_INGOT.get(),
-                ModBlocks.TIN_BLOCK.get(),
-                RecipeCategory.BUILDING_BLOCKS,
-                RecipeCategory.MISC,
-                "tin_ingot"
-        );
-        storageBlockRecipes(
-                output,
-                ModItemTagsProvider.C_RAW_MATERIALS_TIN,
-                ModItems.RAW_TIN.get(),
-                ModBlocks.RAW_TIN_BLOCK.get(),
-                RecipeCategory.BUILDING_BLOCKS,
-                RecipeCategory.MISC,
-                "raw_tin"
-        );
-
         registerMaterialRecipes(output, "actinium", ModItems.RAW_ACTINIUM.get(), ModItems.ACTINIUM_INGOT.get(),
                 List.of(ModBlocks.ACTINIUM_ORE.get(), ModBlocks.DEEPSLATE_ACTINIUM_ORE.get(), ModBlocks.NETHER_ACTINIUM_ORE.get(), ModBlocks.END_ACTINIUM_ORE.get()),
                 ModItemTagsProvider.C_INGOTS_ACTINIUM, ModBlocks.ACTINIUM_BLOCK.get(),
@@ -102,10 +69,6 @@ public class ModRecipeProvider extends RecipeProvider {
                 List.of(ModBlocks.MANGANESE_ORE.get(), ModBlocks.DEEPSLATE_MANGANESE_ORE.get(), ModBlocks.NETHER_MANGANESE_ORE.get(), ModBlocks.END_MANGANESE_ORE.get()),
                 ModItemTagsProvider.C_INGOTS_MANGANESE, ModBlocks.MANGANESE_BLOCK.get(),
                 ModItemTagsProvider.C_RAW_MATERIALS_MANGANESE, ModBlocks.RAW_MANGANESE_BLOCK.get());
-        registerMaterialRecipes(output, "mercury", ModItems.RAW_MERCURY.get(), ModItems.MERCURY_INGOT.get(),
-                List.of(ModBlocks.MERCURY_ORE.get(), ModBlocks.DEEPSLATE_MERCURY_ORE.get(), ModBlocks.NETHER_MERCURY_ORE.get(), ModBlocks.END_MERCURY_ORE.get()),
-                ModItemTagsProvider.C_INGOTS_MERCURY, ModBlocks.MERCURY_BLOCK.get(),
-                ModItemTagsProvider.C_RAW_MATERIALS_MERCURY, ModBlocks.RAW_MERCURY_BLOCK.get());
         registerMaterialRecipes(output, "nickel", ModItems.RAW_NICKEL.get(), ModItems.NICKEL_INGOT.get(),
                 List.of(ModBlocks.NICKEL_ORE.get(), ModBlocks.DEEPSLATE_NICKEL_ORE.get(), ModBlocks.NETHER_NICKEL_ORE.get(), ModBlocks.END_NICKEL_ORE.get()),
                 ModItemTagsProvider.C_INGOTS_NICKEL, ModBlocks.NICKEL_BLOCK.get(),
@@ -118,14 +81,10 @@ public class ModRecipeProvider extends RecipeProvider {
                 List.of(ModBlocks.PLATINUM_ORE.get(), ModBlocks.DEEPSLATE_PLATINUM_ORE.get(), ModBlocks.NETHER_PLATINUM_ORE.get(), ModBlocks.END_PLATINUM_ORE.get()),
                 ModItemTagsProvider.C_INGOTS_PLATINUM, ModBlocks.PLATINUM_BLOCK.get(),
                 ModItemTagsProvider.C_RAW_MATERIALS_PLATINUM, ModBlocks.RAW_PLATINUM_BLOCK.get());
-        registerMaterialRecipes(output, "plutonium", ModItems.RAW_PLUTONIUM.get(), ModItems.PLUTONIUM_INGOT.get(),
-                List.of(ModBlocks.PLUTONIUM_ORE.get(), ModBlocks.DEEPSLATE_PLUTONIUM_ORE.get(), ModBlocks.NETHER_PLUTONIUM_ORE.get(), ModBlocks.END_PLUTONIUM_ORE.get()),
-                ModItemTagsProvider.C_INGOTS_PLUTONIUM, ModBlocks.PLUTONIUM_BLOCK.get(),
-                ModItemTagsProvider.C_RAW_MATERIALS_PLUTONIUM, ModBlocks.RAW_PLUTONIUM_BLOCK.get());
-        registerMaterialRecipes(output, "polonium", ModItems.RAW_POLONIUM.get(), ModItems.POLONIUM_INGOT.get(),
-                List.of(ModBlocks.POLONIUM_ORE.get(), ModBlocks.DEEPSLATE_POLONIUM_ORE.get(), ModBlocks.NETHER_POLONIUM_ORE.get(), ModBlocks.END_POLONIUM_ORE.get()),
-                ModItemTagsProvider.C_INGOTS_POLONIUM, ModBlocks.POLONIUM_BLOCK.get(),
-                ModItemTagsProvider.C_RAW_MATERIALS_POLONIUM, ModBlocks.RAW_POLONIUM_BLOCK.get());
+        storageBlockRecipes(output, ModItemTagsProvider.C_INGOTS_PLUTONIUM, ModItems.PLUTONIUM_INGOT.get(),
+                ModBlocks.PLUTONIUM_BLOCK.get(), RecipeCategory.BUILDING_BLOCKS, RecipeCategory.MISC, "plutonium_ingot");
+        storageBlockRecipes(output, ModItemTagsProvider.C_INGOTS_POLONIUM, ModItems.POLONIUM_INGOT.get(),
+                ModBlocks.POLONIUM_BLOCK.get(), RecipeCategory.BUILDING_BLOCKS, RecipeCategory.MISC, "polonium_ingot");
         registerMaterialRecipes(output, "promethium", ModItems.RAW_PROMETHIUM.get(), ModItems.PROMETHIUM_INGOT.get(),
                 List.of(ModBlocks.PROMETHIUM_ORE.get(), ModBlocks.DEEPSLATE_PROMETHIUM_ORE.get(), ModBlocks.NETHER_PROMETHIUM_ORE.get(), ModBlocks.END_PROMETHIUM_ORE.get()),
                 ModItemTagsProvider.C_INGOTS_PROMETHIUM, ModBlocks.PROMETHIUM_BLOCK.get(),
@@ -150,6 +109,10 @@ public class ModRecipeProvider extends RecipeProvider {
                 List.of(ModBlocks.THORIUM_ORE.get(), ModBlocks.DEEPSLATE_THORIUM_ORE.get(), ModBlocks.NETHER_THORIUM_ORE.get(), ModBlocks.END_THORIUM_ORE.get()),
                 ModItemTagsProvider.C_INGOTS_THORIUM, ModBlocks.THORIUM_BLOCK.get(),
                 ModItemTagsProvider.C_RAW_MATERIALS_THORIUM, ModBlocks.RAW_THORIUM_BLOCK.get());
+        registerMaterialRecipes(output, "tin", ModItems.RAW_TIN.get(), ModItems.TIN_INGOT.get(),
+                List.of(ModBlocks.TIN_ORE.get(), ModBlocks.DEEPSLATE_TIN_ORE.get(), ModBlocks.NETHER_TIN_ORE.get(), ModBlocks.END_TIN_ORE.get()),
+                ModItemTagsProvider.C_INGOTS_TIN, ModBlocks.TIN_BLOCK.get(),
+                ModItemTagsProvider.C_RAW_MATERIALS_TIN, ModBlocks.RAW_TIN_BLOCK.get());
         registerMaterialRecipes(output, "titanium", ModItems.RAW_TITANIUM.get(), ModItems.TITANIUM_INGOT.get(),
                 List.of(ModBlocks.TITANIUM_ORE.get(), ModBlocks.DEEPSLATE_TITANIUM_ORE.get(), ModBlocks.NETHER_TITANIUM_ORE.get(), ModBlocks.END_TITANIUM_ORE.get()),
                 ModItemTagsProvider.C_INGOTS_TITANIUM, ModBlocks.TITANIUM_BLOCK.get(),

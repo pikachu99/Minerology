@@ -5,6 +5,7 @@ import com.theredinventor.minerology.config.ModConfig;
 import com.theredinventor.minerology.registry.ModBlocks;
 import com.theredinventor.minerology.registry.ModBiomeModifierSerializers;
 import com.theredinventor.minerology.registry.ModCreativeModeTabs;
+import com.theredinventor.minerology.registry.ModEffects;
 import com.theredinventor.minerology.registry.ModItems;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
@@ -22,6 +23,7 @@ public final class Minerology {
         // Register deferred registries on the mod event bus.
         ModBlocks.register(modEventBus);
         ModItems.register(modEventBus);
+        ModEffects.MOB_EFFECTS.register(modEventBus);
         ModBiomeModifierSerializers.BIOME_MODIFIER_SERIALIZERS.register(modEventBus);
         ModCreativeModeTabs.CREATIVE_MODE_TABS.register(modEventBus);
         modContainer.registerConfig(net.neoforged.fml.config.ModConfig.Type.COMMON, ModConfig.SPEC);

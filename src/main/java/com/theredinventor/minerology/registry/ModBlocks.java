@@ -14,59 +14,6 @@ public final class ModBlocks {
     public static final DeferredRegister.Blocks BLOCKS =
             DeferredRegister.createBlocks(Minerology.MODID);
 
-    public static final DeferredBlock<Block> TIN_ORE = registerBlock(
-            "tin_ore",
-            () -> new Block(BlockBehaviour.Properties.of()
-                    .strength(3.0f, 4.0f)
-                    .requiresCorrectToolForDrops()
-                    .sound(SoundType.STONE)
-            )
-    );
-
-    public static final DeferredBlock<Block> DEEPSLATE_TIN_ORE = registerBlock(
-            "deepslate_tin_ore",
-            () -> new Block(BlockBehaviour.Properties.of()
-                    .strength(4.5f, 6.0f)
-                    .requiresCorrectToolForDrops()
-                    .sound(SoundType.DEEPSLATE)
-            )
-    );
-
-    public static final DeferredBlock<Block> NETHER_TIN_ORE = registerBlock(
-            "nether_tin_ore",
-            () -> new Block(BlockBehaviour.Properties.of()
-                    .strength(3.0f, 4.0f)
-                    .requiresCorrectToolForDrops()
-                    .sound(SoundType.NETHERRACK)
-            )
-    );
-
-    public static final DeferredBlock<Block> END_TIN_ORE = registerBlock("end_tin_ore",
-            () -> new Block(BlockBehaviour.Properties.of()
-                    .strength(3.0f, 4.0f)
-                    .requiresCorrectToolForDrops()
-                    .sound(SoundType.STONE)
-            )
-    );
-
-    public static final DeferredBlock<Block> RAW_TIN_BLOCK = registerBlock(
-            "raw_tin_block",
-            () -> new Block(BlockBehaviour.Properties.of()
-                    .strength(4.0f, 6.0f)
-                    .requiresCorrectToolForDrops()
-                    .sound(SoundType.METAL)
-            )
-    );
-
-    public static final DeferredBlock<Block> TIN_BLOCK = registerBlock(
-            "tin_block",
-            () -> new Block(BlockBehaviour.Properties.of()
-                    .strength(3.0f, 6.0f)
-                    .requiresCorrectToolForDrops()
-                    .sound(SoundType.METAL)
-            )
-    );
-
     // TODO: Add Actinium radioactive effects when radioactive gameplay is implemented.
     public static final DeferredBlock<Block> ACTINIUM_ORE = registerBlock("actinium_ore",
             () -> new Block(BlockBehaviour.Properties.of().strength(5.5f, 8.0f).requiresCorrectToolForDrops().sound(SoundType.STONE)));
@@ -224,19 +171,6 @@ public final class ModBlocks {
     public static final DeferredBlock<Block> MANGANESE_BLOCK = registerBlock("manganese_block",
             () -> new Block(BlockBehaviour.Properties.of().strength(4.0f, 5.0f).requiresCorrectToolForDrops().sound(SoundType.METAL)));
 
-    public static final DeferredBlock<Block> MERCURY_ORE = registerBlock("mercury_ore",
-            () -> new Block(BlockBehaviour.Properties.of().strength(2.0f, 2.0f).requiresCorrectToolForDrops().sound(SoundType.STONE)));
-    public static final DeferredBlock<Block> DEEPSLATE_MERCURY_ORE = registerBlock("deepslate_mercury_ore",
-            () -> new Block(BlockBehaviour.Properties.of().strength(2.0f, 2.0f).requiresCorrectToolForDrops().sound(SoundType.DEEPSLATE)));
-    public static final DeferredBlock<Block> NETHER_MERCURY_ORE = registerBlock("nether_mercury_ore",
-            () -> new Block(BlockBehaviour.Properties.of().strength(2.0f, 2.0f).requiresCorrectToolForDrops().sound(SoundType.NETHERRACK)));
-    public static final DeferredBlock<Block> END_MERCURY_ORE = registerBlock("end_mercury_ore",
-            () -> new Block(BlockBehaviour.Properties.of().strength(2.0f, 2.0f).requiresCorrectToolForDrops().sound(SoundType.STONE)));
-    public static final DeferredBlock<Block> RAW_MERCURY_BLOCK = registerBlock("raw_mercury_block",
-            () -> new Block(BlockBehaviour.Properties.of().strength(2.0f, 2.0f).requiresCorrectToolForDrops().sound(SoundType.METAL)));
-    public static final DeferredBlock<Block> MERCURY_BLOCK = registerBlock("mercury_block",
-            () -> new Block(BlockBehaviour.Properties.of().strength(2.0f, 2.0f).requiresCorrectToolForDrops().sound(SoundType.METAL)));
-
     public static final DeferredBlock<Block> NICKEL_ORE = registerBlock("nickel_ore",
             () -> new Block(BlockBehaviour.Properties.of().strength(4.0f, 6.0f).requiresCorrectToolForDrops().sound(SoundType.STONE)));
     public static final DeferredBlock<Block> DEEPSLATE_NICKEL_ORE = registerBlock("deepslate_nickel_ore",
@@ -277,29 +211,9 @@ public final class ModBlocks {
             () -> new Block(BlockBehaviour.Properties.of().strength(5.0f, 6.0f).requiresCorrectToolForDrops().sound(SoundType.METAL)));
 
     // TODO: Add radioactive gameplay effects for plutonium and radium; their CSV entries describe radiation hazards.
-    public static final DeferredBlock<Block> PLUTONIUM_ORE = registerBlock("plutonium_ore",
-            () -> new Block(BlockBehaviour.Properties.of().strength(6.0f, 8.0f).requiresCorrectToolForDrops().sound(SoundType.STONE)));
-    public static final DeferredBlock<Block> DEEPSLATE_PLUTONIUM_ORE = registerBlock("deepslate_plutonium_ore",
-            () -> new Block(BlockBehaviour.Properties.of().strength(6.0f, 8.0f).requiresCorrectToolForDrops().sound(SoundType.DEEPSLATE)));
-    public static final DeferredBlock<Block> NETHER_PLUTONIUM_ORE = registerBlock("nether_plutonium_ore",
-            () -> new Block(BlockBehaviour.Properties.of().strength(6.0f, 8.0f).requiresCorrectToolForDrops().sound(SoundType.NETHERRACK)));
-    public static final DeferredBlock<Block> END_PLUTONIUM_ORE = registerBlock("end_plutonium_ore",
-            () -> new Block(BlockBehaviour.Properties.of().strength(6.0f, 8.0f).requiresCorrectToolForDrops().sound(SoundType.STONE)));
-    public static final DeferredBlock<Block> RAW_PLUTONIUM_BLOCK = registerBlock("raw_plutonium_block",
-            () -> new Block(BlockBehaviour.Properties.of().strength(6.0f, 8.0f).requiresCorrectToolForDrops().sound(SoundType.METAL)));
     public static final DeferredBlock<Block> PLUTONIUM_BLOCK = registerBlock("plutonium_block",
             () -> new Block(BlockBehaviour.Properties.of().strength(6.0f, 8.0f).requiresCorrectToolForDrops().sound(SoundType.METAL)));
 
-    public static final DeferredBlock<Block> POLONIUM_ORE = registerBlock("polonium_ore",
-            () -> new Block(BlockBehaviour.Properties.of().strength(5.0f, 6.0f).requiresCorrectToolForDrops().sound(SoundType.STONE)));
-    public static final DeferredBlock<Block> DEEPSLATE_POLONIUM_ORE = registerBlock("deepslate_polonium_ore",
-            () -> new Block(BlockBehaviour.Properties.of().strength(5.0f, 6.0f).requiresCorrectToolForDrops().sound(SoundType.DEEPSLATE)));
-    public static final DeferredBlock<Block> NETHER_POLONIUM_ORE = registerBlock("nether_polonium_ore",
-            () -> new Block(BlockBehaviour.Properties.of().strength(5.0f, 6.0f).requiresCorrectToolForDrops().sound(SoundType.NETHERRACK)));
-    public static final DeferredBlock<Block> END_POLONIUM_ORE = registerBlock("end_polonium_ore",
-            () -> new Block(BlockBehaviour.Properties.of().strength(5.0f, 6.0f).requiresCorrectToolForDrops().sound(SoundType.STONE)));
-    public static final DeferredBlock<Block> RAW_POLONIUM_BLOCK = registerBlock("raw_polonium_block",
-            () -> new Block(BlockBehaviour.Properties.of().strength(5.0f, 6.0f).requiresCorrectToolForDrops().sound(SoundType.METAL)));
     public static final DeferredBlock<Block> POLONIUM_BLOCK = registerBlock("polonium_block",
             () -> new Block(BlockBehaviour.Properties.of().strength(5.0f, 6.0f).requiresCorrectToolForDrops().sound(SoundType.METAL)));
 
@@ -380,6 +294,19 @@ public final class ModBlocks {
             () -> new Block(BlockBehaviour.Properties.of().strength(4.5f, 6.0f).requiresCorrectToolForDrops().sound(SoundType.METAL)));
     public static final DeferredBlock<Block> THORIUM_BLOCK = registerBlock("thorium_block",
             () -> new Block(BlockBehaviour.Properties.of().strength(4.5f, 6.0f).requiresCorrectToolForDrops().sound(SoundType.METAL)));
+
+    public static final DeferredBlock<Block> TIN_ORE = registerBlock("tin_ore",
+            () -> new Block(BlockBehaviour.Properties.of().strength(3.0f, 4.0f).requiresCorrectToolForDrops().sound(SoundType.STONE)));
+    public static final DeferredBlock<Block> DEEPSLATE_TIN_ORE = registerBlock("deepslate_tin_ore",
+            () -> new Block(BlockBehaviour.Properties.of().strength(4.5f, 6.0f).requiresCorrectToolForDrops().sound(SoundType.DEEPSLATE)));
+    public static final DeferredBlock<Block> NETHER_TIN_ORE = registerBlock("nether_tin_ore",
+            () -> new Block(BlockBehaviour.Properties.of().strength(3.0f, 4.0f).requiresCorrectToolForDrops().sound(SoundType.NETHERRACK)));
+    public static final DeferredBlock<Block> END_TIN_ORE = registerBlock("end_tin_ore",
+            () -> new Block(BlockBehaviour.Properties.of().strength(3.0f, 4.0f).requiresCorrectToolForDrops().sound(SoundType.STONE)));
+    public static final DeferredBlock<Block> RAW_TIN_BLOCK = registerBlock("raw_tin_block",
+            () -> new Block(BlockBehaviour.Properties.of().strength(4.0f, 6.0f).requiresCorrectToolForDrops().sound(SoundType.METAL)));
+    public static final DeferredBlock<Block> TIN_BLOCK = registerBlock("tin_block",
+            () -> new Block(BlockBehaviour.Properties.of().strength(3.0f, 6.0f).requiresCorrectToolForDrops().sound(SoundType.METAL)));
 
     public static final DeferredBlock<Block> TITANIUM_ORE = registerBlock("titanium_ore",
             () -> new Block(BlockBehaviour.Properties.of().strength(6.5f, 12.0f).requiresCorrectToolForDrops().sound(SoundType.STONE)));
