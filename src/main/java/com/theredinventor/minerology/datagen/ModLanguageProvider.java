@@ -19,7 +19,11 @@ public class ModLanguageProvider extends LanguageProvider {
     @Override
     protected void addTranslations() {
         // Add translations here.
-        add("creativetab." + Minerology.MODID + ".minerology", "Minerology");
+        add("creativetab." + Minerology.MODID + ".metals", "Minerology: Metals");
+        add("creativetab." + Minerology.MODID + ".gems_mystical", "Minerology: Gems & Mystical Metals");
+        add("creativetab." + Minerology.MODID + ".alloys", "Minerology: Alloys");
+        add("creativetab." + Minerology.MODID + ".components", "Minerology: Components");
+        add("creativetab." + Minerology.MODID + ".gear", "Minerology: Gear");
 
         add("effect.minerology.radiation", "Radiation");
         add("death.attack.radiation", "%1$s succumbed to radiation poisoning");
