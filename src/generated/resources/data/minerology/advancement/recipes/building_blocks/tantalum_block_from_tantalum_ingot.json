@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_tantalum_ingot": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#c:ingots/tantalum"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "minerology:tantalum_block_from_tantalum_ingot"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_tantalum_ingot"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "minerology:tantalum_block_from_tantalum_ingot"
+    ]
+  }
+}

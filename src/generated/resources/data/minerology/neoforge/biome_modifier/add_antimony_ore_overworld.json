@@ -1,0 +1,6 @@
+{
+  "type": "minerology:conditional_add_features",
+  "biomes": "#minecraft:is_overworld",
+  "features": "minerology:antimony_ore_overworld",
+  "step": "underground_ores"
+}

@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 100,
+  "experience": 0.7,
+  "group": "promethium_ingot",
+  "ingredient": {
+    "item": "minerology:promethium_ore"
+  },
+  "result": {
+    "count": 1,
+    "id": "minerology:promethium_ingot"
+  }
+}

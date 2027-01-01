@@ -1,0 +1,7 @@
+{
+  "type": "minerology:conditional_add_features",
+  "biomes": "#minecraft:is_nether",
+  "features": "minerology:nickel_ore_nether",
+  "step": "underground_ores",
+  "toggle": "nether"
+}

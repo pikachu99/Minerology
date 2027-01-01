@@ -17,9 +17,6 @@ import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
 public final class ModBiomeModifiers {
 
-    public static final ResourceKey<BiomeModifier> ADD_TIN_ORE_OVERWORLD = key("add_tin_ore_overworld");
-    public static final ResourceKey<BiomeModifier> ADD_TIN_ORE_NETHER = key("add_tin_ore_nether");
-    public static final ResourceKey<BiomeModifier> ADD_TIN_ORE_END = key("add_tin_ore_end");
     public static final ResourceKey<BiomeModifier> ADD_ACTINIUM_ORE_OVERWORLD = key("add_actinium_ore_overworld");
     public static final ResourceKey<BiomeModifier> ADD_ACTINIUM_ORE_NETHER = key("add_actinium_ore_nether");
     public static final ResourceKey<BiomeModifier> ADD_ACTINIUM_ORE_END = key("add_actinium_ore_end");
@@ -56,9 +53,6 @@ public final class ModBiomeModifiers {
     public static final ResourceKey<BiomeModifier> ADD_MANGANESE_ORE_OVERWORLD = key("add_manganese_ore_overworld");
     public static final ResourceKey<BiomeModifier> ADD_MANGANESE_ORE_NETHER = key("add_manganese_ore_nether");
     public static final ResourceKey<BiomeModifier> ADD_MANGANESE_ORE_END = key("add_manganese_ore_end");
-    public static final ResourceKey<BiomeModifier> ADD_MERCURY_ORE_OVERWORLD = key("add_mercury_ore_overworld");
-    public static final ResourceKey<BiomeModifier> ADD_MERCURY_ORE_NETHER = key("add_mercury_ore_nether");
-    public static final ResourceKey<BiomeModifier> ADD_MERCURY_ORE_END = key("add_mercury_ore_end");
     public static final ResourceKey<BiomeModifier> ADD_NICKEL_ORE_OVERWORLD = key("add_nickel_ore_overworld");
     public static final ResourceKey<BiomeModifier> ADD_NICKEL_ORE_NETHER = key("add_nickel_ore_nether");
     public static final ResourceKey<BiomeModifier> ADD_NICKEL_ORE_END = key("add_nickel_ore_end");
@@ -68,12 +62,6 @@ public final class ModBiomeModifiers {
     public static final ResourceKey<BiomeModifier> ADD_PLATINUM_ORE_OVERWORLD = key("add_platinum_ore_overworld");
     public static final ResourceKey<BiomeModifier> ADD_PLATINUM_ORE_NETHER = key("add_platinum_ore_nether");
     public static final ResourceKey<BiomeModifier> ADD_PLATINUM_ORE_END = key("add_platinum_ore_end");
-    public static final ResourceKey<BiomeModifier> ADD_PLUTONIUM_ORE_OVERWORLD = key("add_plutonium_ore_overworld");
-    public static final ResourceKey<BiomeModifier> ADD_PLUTONIUM_ORE_NETHER = key("add_plutonium_ore_nether");
-    public static final ResourceKey<BiomeModifier> ADD_PLUTONIUM_ORE_END = key("add_plutonium_ore_end");
-    public static final ResourceKey<BiomeModifier> ADD_POLONIUM_ORE_OVERWORLD = key("add_polonium_ore_overworld");
-    public static final ResourceKey<BiomeModifier> ADD_POLONIUM_ORE_NETHER = key("add_polonium_ore_nether");
-    public static final ResourceKey<BiomeModifier> ADD_POLONIUM_ORE_END = key("add_polonium_ore_end");
     public static final ResourceKey<BiomeModifier> ADD_PROMETHIUM_ORE_OVERWORLD = key("add_promethium_ore_overworld");
     public static final ResourceKey<BiomeModifier> ADD_PROMETHIUM_ORE_NETHER = key("add_promethium_ore_nether");
     public static final ResourceKey<BiomeModifier> ADD_PROMETHIUM_ORE_END = key("add_promethium_ore_end");
@@ -92,6 +80,9 @@ public final class ModBiomeModifiers {
     public static final ResourceKey<BiomeModifier> ADD_THORIUM_ORE_OVERWORLD = key("add_thorium_ore_overworld");
     public static final ResourceKey<BiomeModifier> ADD_THORIUM_ORE_NETHER = key("add_thorium_ore_nether");
     public static final ResourceKey<BiomeModifier> ADD_THORIUM_ORE_END = key("add_thorium_ore_end");
+    public static final ResourceKey<BiomeModifier> ADD_TIN_ORE_OVERWORLD = key("add_tin_ore_overworld");
+    public static final ResourceKey<BiomeModifier> ADD_TIN_ORE_NETHER = key("add_tin_ore_nether");
+    public static final ResourceKey<BiomeModifier> ADD_TIN_ORE_END = key("add_tin_ore_end");
     public static final ResourceKey<BiomeModifier> ADD_TITANIUM_ORE_OVERWORLD = key("add_titanium_ore_overworld");
     public static final ResourceKey<BiomeModifier> ADD_TITANIUM_ORE_NETHER = key("add_titanium_ore_nether");
     public static final ResourceKey<BiomeModifier> ADD_TITANIUM_ORE_END = key("add_titanium_ore_end");
@@ -114,8 +105,6 @@ public final class ModBiomeModifiers {
         HolderGetter<Biome> biomes = context.lookup(Registries.BIOME);
         HolderGetter<PlacedFeature> placed = context.lookup(Registries.PLACED_FEATURE);
 
-        registerMaterial(context, biomes, placed, "tin",
-                ModPlacedFeatures.TIN_ORE_OVERWORLD, ModPlacedFeatures.TIN_ORE_NETHER, ModPlacedFeatures.TIN_ORE_END);
         registerMaterial(context, biomes, placed, "actinium",
                 ModPlacedFeatures.ACTINIUM_ORE_OVERWORLD, ModPlacedFeatures.ACTINIUM_ORE_NETHER, ModPlacedFeatures.ACTINIUM_ORE_END);
         registerMaterial(context, biomes, placed, "aluminum",
@@ -140,18 +129,12 @@ public final class ModBiomeModifiers {
                 ModPlacedFeatures.MAGNESIUM_ORE_OVERWORLD, ModPlacedFeatures.MAGNESIUM_ORE_NETHER, ModPlacedFeatures.MAGNESIUM_ORE_END);
         registerMaterial(context, biomes, placed, "manganese",
                 ModPlacedFeatures.MANGANESE_ORE_OVERWORLD, ModPlacedFeatures.MANGANESE_ORE_NETHER, ModPlacedFeatures.MANGANESE_ORE_END);
-        registerMaterial(context, biomes, placed, "mercury",
-                ModPlacedFeatures.MERCURY_ORE_OVERWORLD, ModPlacedFeatures.MERCURY_ORE_NETHER, ModPlacedFeatures.MERCURY_ORE_END);
         registerMaterial(context, biomes, placed, "nickel",
                 ModPlacedFeatures.NICKEL_ORE_OVERWORLD, ModPlacedFeatures.NICKEL_ORE_NETHER, ModPlacedFeatures.NICKEL_ORE_END);
         registerMaterial(context, biomes, placed, "osmium",
                 ModPlacedFeatures.OSMIUM_ORE_OVERWORLD, ModPlacedFeatures.OSMIUM_ORE_NETHER, ModPlacedFeatures.OSMIUM_ORE_END);
         registerMaterial(context, biomes, placed, "platinum",
                 ModPlacedFeatures.PLATINUM_ORE_OVERWORLD, ModPlacedFeatures.PLATINUM_ORE_NETHER, ModPlacedFeatures.PLATINUM_ORE_END);
-        registerMaterial(context, biomes, placed, "plutonium",
-                ModPlacedFeatures.PLUTONIUM_ORE_OVERWORLD, ModPlacedFeatures.PLUTONIUM_ORE_NETHER, ModPlacedFeatures.PLUTONIUM_ORE_END);
-        registerMaterial(context, biomes, placed, "polonium",
-                ModPlacedFeatures.POLONIUM_ORE_OVERWORLD, ModPlacedFeatures.POLONIUM_ORE_NETHER, ModPlacedFeatures.POLONIUM_ORE_END);
         registerMaterial(context, biomes, placed, "promethium",
                 ModPlacedFeatures.PROMETHIUM_ORE_OVERWORLD, ModPlacedFeatures.PROMETHIUM_ORE_NETHER, ModPlacedFeatures.PROMETHIUM_ORE_END);
         registerMaterial(context, biomes, placed, "radium",
@@ -164,6 +147,8 @@ public final class ModBiomeModifiers {
                 ModPlacedFeatures.TANTALUM_ORE_OVERWORLD, ModPlacedFeatures.TANTALUM_ORE_NETHER, ModPlacedFeatures.TANTALUM_ORE_END);
         registerMaterial(context, biomes, placed, "thorium",
                 ModPlacedFeatures.THORIUM_ORE_OVERWORLD, ModPlacedFeatures.THORIUM_ORE_NETHER, ModPlacedFeatures.THORIUM_ORE_END);
+        registerMaterial(context, biomes, placed, "tin",
+                ModPlacedFeatures.TIN_ORE_OVERWORLD, ModPlacedFeatures.TIN_ORE_NETHER, ModPlacedFeatures.TIN_ORE_END);
         registerMaterial(context, biomes, placed, "titanium",
                 ModPlacedFeatures.TITANIUM_ORE_OVERWORLD, ModPlacedFeatures.TITANIUM_ORE_NETHER, ModPlacedFeatures.TITANIUM_ORE_END);
         registerMaterial(context, biomes, placed, "tungsten",

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minerology:zinc_block"
+    }
+  ],
+  "result": {
+    "count": 9,
+    "id": "minerology:zinc_ingot"
+  }
+}

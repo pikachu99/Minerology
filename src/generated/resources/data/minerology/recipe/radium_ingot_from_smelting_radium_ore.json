@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 200,
+  "experience": 0.7,
+  "group": "radium_ingot",
+  "ingredient": {
+    "item": "minerology:radium_ore"
+  },
+  "result": {
+    "count": 1,
+    "id": "minerology:radium_ingot"
+  }
+}

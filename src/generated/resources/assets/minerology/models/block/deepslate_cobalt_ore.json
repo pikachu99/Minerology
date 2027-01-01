@@ -1,0 +1,7 @@
+{
+  "parent": "minerology:block/ore_base",
+  "textures": {
+    "base": "minecraft:block/deepslate",
+    "overlay": "minerology:block/overlays/cobalt_ore"
+  }
+}

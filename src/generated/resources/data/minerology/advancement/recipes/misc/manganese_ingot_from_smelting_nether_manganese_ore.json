@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_nether_manganese_ore": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minerology:nether_manganese_ore"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "minerology:manganese_ingot_from_smelting_nether_manganese_ore"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_nether_manganese_ore"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "minerology:manganese_ingot_from_smelting_nether_manganese_ore"
+    ]
+  }
+}

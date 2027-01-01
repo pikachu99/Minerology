@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_actinium_ore": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minerology:actinium_ore"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "minerology:actinium_ingot_from_smelting_actinium_ore"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_actinium_ore"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "minerology:actinium_ingot_from_smelting_actinium_ore"
+    ]
+  }
+}

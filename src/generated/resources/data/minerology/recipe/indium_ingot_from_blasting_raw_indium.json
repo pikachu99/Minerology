@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 100,
+  "experience": 0.7,
+  "group": "indium_ingot",
+  "ingredient": {
+    "item": "minerology:raw_indium"
+  },
+  "result": {
+    "count": 1,
+    "id": "minerology:indium_ingot"
+  }
+}

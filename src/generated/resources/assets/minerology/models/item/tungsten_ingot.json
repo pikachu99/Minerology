@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "minerology:item/tungsten/tungsten_ingot"
+  }
+}

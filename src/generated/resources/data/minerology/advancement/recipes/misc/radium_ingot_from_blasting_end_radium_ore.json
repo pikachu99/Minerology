@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_end_radium_ore": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minerology:end_radium_ore"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "minerology:radium_ingot_from_blasting_end_radium_ore"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_end_radium_ore"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "minerology:radium_ingot_from_blasting_end_radium_ore"
+    ]
+  }
+}

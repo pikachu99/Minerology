@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 200,
+  "experience": 0.7,
+  "group": "platinum_ingot",
+  "ingredient": {
+    "item": "minerology:raw_platinum"
+  },
+  "result": {
+    "count": 1,
+    "id": "minerology:platinum_ingot"
+  }
+}

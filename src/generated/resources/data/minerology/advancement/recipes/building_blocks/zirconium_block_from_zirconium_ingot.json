@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "minerology:zirconium_block_from_zirconium_ingot"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_zirconium_ingot": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#c:ingots/zirconium"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_zirconium_ingot"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "minerology:zirconium_block_from_zirconium_ingot"
+    ]
+  }
+}

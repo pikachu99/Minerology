@@ -35,11 +35,6 @@ public class ModLootTableProvider extends LootTableProvider {
         @Override
         protected void generate() {
             // Ores drops
-            add(ModBlocks.TIN_ORE.get(), block -> createOreDrop(ModBlocks.TIN_ORE.get(), ModItems.RAW_TIN.get()));
-            add(ModBlocks.DEEPSLATE_TIN_ORE.get(), block -> createOreDrop(ModBlocks.DEEPSLATE_TIN_ORE.get(), ModItems.RAW_TIN.get()));
-            add(ModBlocks.NETHER_TIN_ORE.get(), block -> createOreDrop(ModBlocks.NETHER_TIN_ORE.get(), ModItems.RAW_TIN.get()));
-            add(ModBlocks.END_TIN_ORE.get(), block -> createOreDrop(ModBlocks.END_TIN_ORE.get(), ModItems.RAW_TIN.get()));
-
             add(ModBlocks.ACTINIUM_ORE.get(), block -> createOreDrop(ModBlocks.ACTINIUM_ORE.get(), ModItems.RAW_ACTINIUM.get()));
             add(ModBlocks.DEEPSLATE_ACTINIUM_ORE.get(), block -> createOreDrop(ModBlocks.DEEPSLATE_ACTINIUM_ORE.get(), ModItems.RAW_ACTINIUM.get()));
             add(ModBlocks.NETHER_ACTINIUM_ORE.get(), block -> createOreDrop(ModBlocks.NETHER_ACTINIUM_ORE.get(), ModItems.RAW_ACTINIUM.get()));
@@ -88,10 +83,6 @@ public class ModLootTableProvider extends LootTableProvider {
             add(ModBlocks.DEEPSLATE_MANGANESE_ORE.get(), block -> createOreDrop(ModBlocks.DEEPSLATE_MANGANESE_ORE.get(), ModItems.RAW_MANGANESE.get()));
             add(ModBlocks.NETHER_MANGANESE_ORE.get(), block -> createOreDrop(ModBlocks.NETHER_MANGANESE_ORE.get(), ModItems.RAW_MANGANESE.get()));
             add(ModBlocks.END_MANGANESE_ORE.get(), block -> createOreDrop(ModBlocks.END_MANGANESE_ORE.get(), ModItems.RAW_MANGANESE.get()));
-            add(ModBlocks.MERCURY_ORE.get(), block -> createOreDrop(ModBlocks.MERCURY_ORE.get(), ModItems.RAW_MERCURY.get()));
-            add(ModBlocks.DEEPSLATE_MERCURY_ORE.get(), block -> createOreDrop(ModBlocks.DEEPSLATE_MERCURY_ORE.get(), ModItems.RAW_MERCURY.get()));
-            add(ModBlocks.NETHER_MERCURY_ORE.get(), block -> createOreDrop(ModBlocks.NETHER_MERCURY_ORE.get(), ModItems.RAW_MERCURY.get()));
-            add(ModBlocks.END_MERCURY_ORE.get(), block -> createOreDrop(ModBlocks.END_MERCURY_ORE.get(), ModItems.RAW_MERCURY.get()));
             add(ModBlocks.NICKEL_ORE.get(), block -> createOreDrop(ModBlocks.NICKEL_ORE.get(), ModItems.RAW_NICKEL.get()));
             add(ModBlocks.DEEPSLATE_NICKEL_ORE.get(), block -> createOreDrop(ModBlocks.DEEPSLATE_NICKEL_ORE.get(), ModItems.RAW_NICKEL.get()));
             add(ModBlocks.NETHER_NICKEL_ORE.get(), block -> createOreDrop(ModBlocks.NETHER_NICKEL_ORE.get(), ModItems.RAW_NICKEL.get()));
@@ -104,14 +95,6 @@ public class ModLootTableProvider extends LootTableProvider {
             add(ModBlocks.DEEPSLATE_PLATINUM_ORE.get(), block -> createOreDrop(ModBlocks.DEEPSLATE_PLATINUM_ORE.get(), ModItems.RAW_PLATINUM.get()));
             add(ModBlocks.NETHER_PLATINUM_ORE.get(), block -> createOreDrop(ModBlocks.NETHER_PLATINUM_ORE.get(), ModItems.RAW_PLATINUM.get()));
             add(ModBlocks.END_PLATINUM_ORE.get(), block -> createOreDrop(ModBlocks.END_PLATINUM_ORE.get(), ModItems.RAW_PLATINUM.get()));
-            add(ModBlocks.PLUTONIUM_ORE.get(), block -> createOreDrop(ModBlocks.PLUTONIUM_ORE.get(), ModItems.RAW_PLUTONIUM.get()));
-            add(ModBlocks.DEEPSLATE_PLUTONIUM_ORE.get(), block -> createOreDrop(ModBlocks.DEEPSLATE_PLUTONIUM_ORE.get(), ModItems.RAW_PLUTONIUM.get()));
-            add(ModBlocks.NETHER_PLUTONIUM_ORE.get(), block -> createOreDrop(ModBlocks.NETHER_PLUTONIUM_ORE.get(), ModItems.RAW_PLUTONIUM.get()));
-            add(ModBlocks.END_PLUTONIUM_ORE.get(), block -> createOreDrop(ModBlocks.END_PLUTONIUM_ORE.get(), ModItems.RAW_PLUTONIUM.get()));
-            add(ModBlocks.POLONIUM_ORE.get(), block -> createOreDrop(ModBlocks.POLONIUM_ORE.get(), ModItems.RAW_POLONIUM.get()));
-            add(ModBlocks.DEEPSLATE_POLONIUM_ORE.get(), block -> createOreDrop(ModBlocks.DEEPSLATE_POLONIUM_ORE.get(), ModItems.RAW_POLONIUM.get()));
-            add(ModBlocks.NETHER_POLONIUM_ORE.get(), block -> createOreDrop(ModBlocks.NETHER_POLONIUM_ORE.get(), ModItems.RAW_POLONIUM.get()));
-            add(ModBlocks.END_POLONIUM_ORE.get(), block -> createOreDrop(ModBlocks.END_POLONIUM_ORE.get(), ModItems.RAW_POLONIUM.get()));
             add(ModBlocks.PROMETHIUM_ORE.get(), block -> createOreDrop(ModBlocks.PROMETHIUM_ORE.get(), ModItems.RAW_PROMETHIUM.get()));
             add(ModBlocks.DEEPSLATE_PROMETHIUM_ORE.get(), block -> createOreDrop(ModBlocks.DEEPSLATE_PROMETHIUM_ORE.get(), ModItems.RAW_PROMETHIUM.get()));
             add(ModBlocks.NETHER_PROMETHIUM_ORE.get(), block -> createOreDrop(ModBlocks.NETHER_PROMETHIUM_ORE.get(), ModItems.RAW_PROMETHIUM.get()));
@@ -138,8 +121,6 @@ public class ModLootTableProvider extends LootTableProvider {
             add(ModBlocks.END_THORIUM_ORE.get(), block -> createOreDrop(ModBlocks.END_THORIUM_ORE.get(), ModItems.RAW_THORIUM.get()));
 
             // Storage blocks
-            dropSelf(ModBlocks.TIN_BLOCK.get());
-            dropSelf(ModBlocks.RAW_TIN_BLOCK.get());
             dropSelf(ModBlocks.ACTINIUM_BLOCK.get());
             dropSelf(ModBlocks.RAW_ACTINIUM_BLOCK.get());
             dropSelf(ModBlocks.ALUMINUM_BLOCK.get());
@@ -164,8 +145,6 @@ public class ModLootTableProvider extends LootTableProvider {
             dropSelf(ModBlocks.RAW_MAGNESIUM_BLOCK.get());
             dropSelf(ModBlocks.MANGANESE_BLOCK.get());
             dropSelf(ModBlocks.RAW_MANGANESE_BLOCK.get());
-            dropSelf(ModBlocks.MERCURY_BLOCK.get());
-            dropSelf(ModBlocks.RAW_MERCURY_BLOCK.get());
             dropSelf(ModBlocks.NICKEL_BLOCK.get());
             dropSelf(ModBlocks.RAW_NICKEL_BLOCK.get());
             dropSelf(ModBlocks.OSMIUM_BLOCK.get());
@@ -173,9 +152,7 @@ public class ModLootTableProvider extends LootTableProvider {
             dropSelf(ModBlocks.PLATINUM_BLOCK.get());
             dropSelf(ModBlocks.RAW_PLATINUM_BLOCK.get());
             dropSelf(ModBlocks.PLUTONIUM_BLOCK.get());
-            dropSelf(ModBlocks.RAW_PLUTONIUM_BLOCK.get());
             dropSelf(ModBlocks.POLONIUM_BLOCK.get());
-            dropSelf(ModBlocks.RAW_POLONIUM_BLOCK.get());
             dropSelf(ModBlocks.PROMETHIUM_BLOCK.get());
             dropSelf(ModBlocks.RAW_PROMETHIUM_BLOCK.get());
             dropSelf(ModBlocks.RADIUM_BLOCK.get());
@@ -188,6 +165,10 @@ public class ModLootTableProvider extends LootTableProvider {
             dropSelf(ModBlocks.RAW_TANTALUM_BLOCK.get());
             dropSelf(ModBlocks.THORIUM_BLOCK.get());
             dropSelf(ModBlocks.RAW_THORIUM_BLOCK.get());
+            add(ModBlocks.TIN_ORE.get(), block -> createOreDrop(ModBlocks.TIN_ORE.get(), ModItems.RAW_TIN.get()));
+            add(ModBlocks.DEEPSLATE_TIN_ORE.get(), block -> createOreDrop(ModBlocks.DEEPSLATE_TIN_ORE.get(), ModItems.RAW_TIN.get()));
+            add(ModBlocks.NETHER_TIN_ORE.get(), block -> createOreDrop(ModBlocks.NETHER_TIN_ORE.get(), ModItems.RAW_TIN.get()));
+            add(ModBlocks.END_TIN_ORE.get(), block -> createOreDrop(ModBlocks.END_TIN_ORE.get(), ModItems.RAW_TIN.get()));
             add(ModBlocks.TITANIUM_ORE.get(), block -> createOreDrop(ModBlocks.TITANIUM_ORE.get(), ModItems.RAW_TITANIUM.get()));
             add(ModBlocks.DEEPSLATE_TITANIUM_ORE.get(), block -> createOreDrop(ModBlocks.DEEPSLATE_TITANIUM_ORE.get(), ModItems.RAW_TITANIUM.get()));
             add(ModBlocks.NETHER_TITANIUM_ORE.get(), block -> createOreDrop(ModBlocks.NETHER_TITANIUM_ORE.get(), ModItems.RAW_TITANIUM.get()));
@@ -208,6 +189,8 @@ public class ModLootTableProvider extends LootTableProvider {
             add(ModBlocks.DEEPSLATE_ZIRCONIUM_ORE.get(), block -> createOreDrop(ModBlocks.DEEPSLATE_ZIRCONIUM_ORE.get(), ModItems.RAW_ZIRCONIUM.get()));
             add(ModBlocks.NETHER_ZIRCONIUM_ORE.get(), block -> createOreDrop(ModBlocks.NETHER_ZIRCONIUM_ORE.get(), ModItems.RAW_ZIRCONIUM.get()));
             add(ModBlocks.END_ZIRCONIUM_ORE.get(), block -> createOreDrop(ModBlocks.END_ZIRCONIUM_ORE.get(), ModItems.RAW_ZIRCONIUM.get()));
+            dropSelf(ModBlocks.TIN_BLOCK.get());
+            dropSelf(ModBlocks.RAW_TIN_BLOCK.get());
             dropSelf(ModBlocks.TITANIUM_BLOCK.get());
             dropSelf(ModBlocks.RAW_TITANIUM_BLOCK.get());
             dropSelf(ModBlocks.TUNGSTEN_BLOCK.get());

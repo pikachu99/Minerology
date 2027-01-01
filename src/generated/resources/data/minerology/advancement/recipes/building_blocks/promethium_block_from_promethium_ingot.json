@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_promethium_ingot": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#c:ingots/promethium"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "minerology:promethium_block_from_promethium_ingot"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_promethium_ingot"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "minerology:promethium_block_from_promethium_ingot"
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "minerology:block/ore_base",
+  "textures": {
+    "base": "minecraft:block/stone",
+    "overlay": "minerology:block/overlays/tungsten_ore"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 200,
+  "experience": 0.7,
+  "group": "zinc_ingot",
+  "ingredient": {
+    "item": "minerology:raw_zinc"
+  },
+  "result": {
+    "count": 1,
+    "id": "minerology:zinc_ingot"
+  }
+}

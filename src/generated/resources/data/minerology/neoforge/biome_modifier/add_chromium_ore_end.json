@@ -1,0 +1,7 @@
+{
+  "type": "minerology:conditional_add_features",
+  "biomes": "#minecraft:is_end",
+  "features": "minerology:chromium_ore_end",
+  "step": "underground_ores",
+  "toggle": "end"
+}

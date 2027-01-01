@@ -2,79 +2,72 @@ package com.theredinventor.minerology.datagen;
 
 import com.theredinventor.minerology.Minerology;
 import com.theredinventor.minerology.registry.ModItems;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.packs.PackType;
+import net.minecraft.world.item.Item;
 import net.neoforged.neoforge.client.model.generators.ItemModelProvider;
+import net.neoforged.neoforge.client.model.generators.ModelFile;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 
 public class ModItemModelProvider extends ItemModelProvider {
+    private final ExistingFileHelper existingFileHelper;
+
     public ModItemModelProvider(PackOutput output, ExistingFileHelper exFileHelper) {
         super(output, Minerology.MODID, exFileHelper);
+        this.existingFileHelper = exFileHelper;
     }
 
     @Override
     protected void registerModels() {
-        // Register item models here.
-        basicItem(ModItems.RAW_TIN.get());
-        basicItem(ModItems.TIN_INGOT.get());
-        basicItem(ModItems.TIN_NUGGET.get());
-        basicItem(ModItems.PEARL.get());
-        basicItem(ModItems.RAW_ACTINIUM.get());
-        basicItem(ModItems.ACTINIUM_INGOT.get());
-        basicItem(ModItems.RAW_ALUMINUM.get());
-        basicItem(ModItems.ALUMINUM_INGOT.get());
-        basicItem(ModItems.RAW_ANTIMONY.get());
-        basicItem(ModItems.ANTIMONY_INGOT.get());
-        basicItem(ModItems.RAW_BISMUTH.get());
-        basicItem(ModItems.BISMUTH_INGOT.get());
-        basicItem(ModItems.RAW_CHROMIUM.get());
-        basicItem(ModItems.CHROMIUM_INGOT.get());
-        basicItem(ModItems.RAW_COBALT.get());
-        basicItem(ModItems.COBALT_INGOT.get());
-        basicItem(ModItems.RAW_INDIUM.get());
-        basicItem(ModItems.INDIUM_INGOT.get());
-        basicItem(ModItems.RAW_IRIDIUM.get());
-        basicItem(ModItems.IRIDIUM_INGOT.get());
-        basicItem(ModItems.RAW_LEAD.get());
-        basicItem(ModItems.LEAD_INGOT.get());
-        basicItem(ModItems.RAW_LITHIUM.get());
-        basicItem(ModItems.LITHIUM_INGOT.get());
-        basicItem(ModItems.RAW_MAGNESIUM.get());
-        basicItem(ModItems.MAGNESIUM_INGOT.get());
-        basicItem(ModItems.RAW_MANGANESE.get());
-        basicItem(ModItems.MANGANESE_INGOT.get());
-        basicItem(ModItems.RAW_MERCURY.get());
-        basicItem(ModItems.MERCURY_INGOT.get());
-        basicItem(ModItems.RAW_NICKEL.get());
-        basicItem(ModItems.NICKEL_INGOT.get());
-        basicItem(ModItems.RAW_OSMIUM.get());
-        basicItem(ModItems.OSMIUM_INGOT.get());
-        basicItem(ModItems.RAW_PLATINUM.get());
-        basicItem(ModItems.PLATINUM_INGOT.get());
-        basicItem(ModItems.RAW_PLUTONIUM.get());
-        basicItem(ModItems.PLUTONIUM_INGOT.get());
-        basicItem(ModItems.RAW_POLONIUM.get());
-        basicItem(ModItems.POLONIUM_INGOT.get());
-        basicItem(ModItems.RAW_PROMETHIUM.get());
-        basicItem(ModItems.PROMETHIUM_INGOT.get());
-        basicItem(ModItems.RAW_RADIUM.get());
-        basicItem(ModItems.RADIUM_INGOT.get());
-        basicItem(ModItems.RAW_RHODIUM.get());
-        basicItem(ModItems.RHODIUM_INGOT.get());
-        basicItem(ModItems.RAW_SILVER.get());
-        basicItem(ModItems.SILVER_INGOT.get());
-        basicItem(ModItems.RAW_TANTALUM.get());
-        basicItem(ModItems.TANTALUM_INGOT.get());
-        basicItem(ModItems.RAW_THORIUM.get());
-        basicItem(ModItems.THORIUM_INGOT.get());
-        basicItem(ModItems.RAW_TITANIUM.get());
-        basicItem(ModItems.TITANIUM_INGOT.get());
-        basicItem(ModItems.RAW_TUNGSTEN.get());
-        basicItem(ModItems.TUNGSTEN_INGOT.get());
-        basicItem(ModItems.RAW_URANIUM.get());
-        basicItem(ModItems.URANIUM_INGOT.get());
-        basicItem(ModItems.RAW_ZINC.get());
-        basicItem(ModItems.ZINC_INGOT.get());
-        basicItem(ModItems.RAW_ZIRCONIUM.get());
-        basicItem(ModItems.ZIRCONIUM_INGOT.get());
+        for (var itemHolder : ModItems.ITEMS.getEntries()) {
+            Item item = itemHolder.get();
+            ResourceLocation itemId = BuiltInRegistries.ITEM.getKey(item);
+            String path = itemId.getPath();
+
+            if (path.endsWith("_block") || path.endsWith("_ore")) {
+                continue;
+            } else if (path.equals("pearl")) {
+                basicItem(item);
+            } else if (path.startsWith("raw_") || path.endsWith("_ingot") || path.endsWith("_nugget")) {
+                materialItem(item, path);
+            }
+        }
+    }
+
+    private void materialItem(Item item, String itemPath) {
+        ResourceLocation texture = materialItemTexture(itemPath);
+        if (!hasTexture(texture)) {
+            Minerology.LOGGER.warn("No item texture at {}; skipping model for {}", texture, itemPath);
+            return;
+        }
+
+        ResourceLocation itemId = BuiltInRegistries.ITEM.getKey(item);
+        getBuilder(itemId.toString())
+                .parent(new ModelFile.UncheckedModelFile(mcLoc("item/generated")))
+                .texture("layer0", texture);
+    }
+
+    private ResourceLocation materialItemTexture(String itemPath) {
+        String material;
+        if (itemPath.startsWith("raw_")) {
+            material = itemPath.substring("raw_".length());
+        } else if (itemPath.endsWith("_ingot")) {
+            material = itemPath.substring(0, itemPath.length() - "_ingot".length());
+        } else if (itemPath.endsWith("_nugget")) {
+            material = itemPath.substring(0, itemPath.length() - "_nugget".length());
+        } else {
+            throw new IllegalArgumentException("Unsupported material item path: " + itemPath);
+        }
+        return modLoc("item/" + material + "/" + itemPath);
+    }
+
+    private boolean hasTexture(ResourceLocation texture) {
+        ResourceLocation textureFile = ResourceLocation.fromNamespaceAndPath(
+                texture.getNamespace(),
+                "textures/" + texture.getPath() + ".png"
+        );
+        return existingFileHelper.exists(textureFile, PackType.CLIENT_RESOURCES);
     }
 }

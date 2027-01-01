@@ -2,6 +2,6 @@
   "parent": "minerology:block/ore_base",
   "textures": {
     "base": "minecraft:block/netherrack",
-    "overlay": "minerology:block/overlay/tin_ore"
+    "overlay": "minerology:block/overlays/tin_ore"
   }
 }

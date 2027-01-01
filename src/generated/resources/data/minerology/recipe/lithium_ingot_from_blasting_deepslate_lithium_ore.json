@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 100,
+  "experience": 0.7,
+  "group": "lithium_ingot",
+  "ingredient": {
+    "item": "minerology:deepslate_lithium_ore"
+  },
+  "result": {
+    "count": 1,
+    "id": "minerology:lithium_ingot"
+  }
+}

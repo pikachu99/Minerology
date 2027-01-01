@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_raw_tungsten": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minerology:raw_tungsten"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "minerology:tungsten_ingot_from_blasting_raw_tungsten"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_raw_tungsten"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "minerology:tungsten_ingot_from_blasting_raw_tungsten"
+    ]
+  }
+}

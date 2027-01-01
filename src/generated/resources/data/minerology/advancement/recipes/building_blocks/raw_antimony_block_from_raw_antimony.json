@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_raw_antimony": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#c:raw_materials/antimony"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "minerology:raw_antimony_block_from_raw_antimony"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_raw_antimony"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "minerology:raw_antimony_block_from_raw_antimony"
+    ]
+  }
+}

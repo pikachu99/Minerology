@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 200,
+  "experience": 0.7,
+  "group": "rhodium_ingot",
+  "ingredient": {
+    "item": "minerology:deepslate_rhodium_ore"
+  },
+  "result": {
+    "count": 1,
+    "id": "minerology:rhodium_ingot"
+  }
+}

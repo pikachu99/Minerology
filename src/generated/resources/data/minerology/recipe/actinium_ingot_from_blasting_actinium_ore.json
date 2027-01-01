@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 100,
+  "experience": 0.7,
+  "group": "actinium_ingot",
+  "ingredient": {
+    "item": "minerology:actinium_ore"
+  },
+  "result": {
+    "count": 1,
+    "id": "minerology:actinium_ingot"
+  }
+}

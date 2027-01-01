@@ -1,0 +1,7 @@
+{
+  "parent": "minerology:block/ore_base",
+  "textures": {
+    "base": "minecraft:block/end_stone",
+    "overlay": "minerology:block/overlays/manganese_ore"
+  }
+}

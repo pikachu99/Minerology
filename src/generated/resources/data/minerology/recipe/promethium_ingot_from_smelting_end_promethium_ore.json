@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 200,
+  "experience": 0.7,
+  "group": "promethium_ingot",
+  "ingredient": {
+    "item": "minerology:end_promethium_ore"
+  },
+  "result": {
+    "count": 1,
+    "id": "minerology:promethium_ingot"
+  }
+}

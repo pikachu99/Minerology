@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_raw_manganese": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#c:raw_materials/manganese"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "minerology:raw_manganese_block_from_raw_manganese"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_raw_manganese"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "minerology:raw_manganese_block_from_raw_manganese"
+    ]
+  }
+}

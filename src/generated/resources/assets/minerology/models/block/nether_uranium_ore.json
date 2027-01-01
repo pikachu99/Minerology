@@ -1,0 +1,7 @@
+{
+  "parent": "minerology:block/ore_base",
+  "textures": {
+    "base": "minecraft:block/netherrack",
+    "overlay": "minerology:block/overlays/uranium_ore"
+  }
+}

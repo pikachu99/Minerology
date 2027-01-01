@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 100,
+  "experience": 0.7,
+  "group": "magnesium_ingot",
+  "ingredient": {
+    "item": "minerology:nether_magnesium_ore"
+  },
+  "result": {
+    "count": 1,
+    "id": "minerology:magnesium_ingot"
+  }
+}

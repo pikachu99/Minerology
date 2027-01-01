@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 200,
+  "experience": 0.7,
+  "group": "indium_ingot",
+  "ingredient": {
+    "item": "minerology:end_indium_ore"
+  },
+  "result": {
+    "count": 1,
+    "id": "minerology:indium_ingot"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 100,
+  "experience": 0.7,
+  "group": "bismuth_ingot",
+  "ingredient": {
+    "item": "minerology:nether_bismuth_ore"
+  },
+  "result": {
+    "count": 1,
+    "id": "minerology:bismuth_ingot"
+  }
+}
