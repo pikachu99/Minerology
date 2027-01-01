@@ -14,7 +14,7 @@ public class ModCreativeModeTabs {
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> MINERLOGY_TAB =
             CREATIVE_MODE_TABS.register("minerology", () -> CreativeModeTab.builder()
                     .title(Component.translatable("creativetab." + Minerology.MODID + ".minerology"))
-                    .icon(() -> new ItemStack(ModBlocks.TIN_BLOCK.get()))
+                    .icon(() -> new ItemStack(ModBlocks.METALS.get("tin").storage().get()))
                     .displayItems((parameters, output) -> {
                         ModItems.ITEMS.getEntries().forEach(itemHolder -> output.accept(itemHolder.get()));
                     })

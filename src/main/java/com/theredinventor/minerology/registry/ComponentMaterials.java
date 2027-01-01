@@ -6,7 +6,6 @@ import java.util.EnumSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 
 public final class ComponentMaterials {
     public enum Component {
@@ -39,10 +38,6 @@ public final class ComponentMaterials {
             return material + "_" + component.suffix();
         }
     }
-
-    public static final Set<String> RADIOACTIVE_MATERIALS = Set.of(
-            "actinium", "plutonium", "polonium", "promethium", "radium", "thorium", "uranium"
-    );
 
     private static final Map<String, EnumSet<Component>> COMPONENTS_BY_MATERIAL = createComponents();
     public static final List<ComponentItem> ALL = COMPONENTS_BY_MATERIAL.entrySet().stream()
