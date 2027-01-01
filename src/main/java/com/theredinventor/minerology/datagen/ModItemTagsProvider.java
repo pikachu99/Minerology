@@ -1,6 +1,8 @@
 package com.theredinventor.minerology.datagen;
 
 import com.theredinventor.minerology.Minerology;
+import com.theredinventor.minerology.registry.AlloyMaterials;
+import com.theredinventor.minerology.registry.ComponentMaterials;
 import com.theredinventor.minerology.registry.GemMaterials;
 import com.theredinventor.minerology.registry.MysticalMetals;
 import com.theredinventor.minerology.registry.ModItemTags;
@@ -304,7 +306,6 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         tag(C_INGOTS_THORIUM).add(ModItems.THORIUM_INGOT.get());
         tag(C_RAW_MATERIALS_THORIUM).add(ModItems.RAW_THORIUM.get());
         tag(C_INGOTS_TIN).add(ModItems.TIN_INGOT.get());
-        tag(C_NUGGET_TIN).add(ModItems.TIN_NUGGET.get());
         tag(C_RAW_MATERIALS_TIN).add(ModItems.RAW_TIN.get());
         tag(C_INGOTS_TITANIUM).add(ModItems.TITANIUM_INGOT.get());
         tag(C_RAW_MATERIALS_TITANIUM).add(ModItems.RAW_TITANIUM.get());
@@ -337,6 +338,20 @@ public class ModItemTagsProvider extends ItemTagsProvider {
                 copy(cBlockTag("storage_blocks/raw_" + id), cTag("storage_blocks/raw_" + id));
                 copy(cBlockTag("ores/" + id), cTag("ores/" + id));
                 copy(cBlockTag("ores/deepslate_" + id), cTag("ores/deepslate_" + id));
+            }
+        }
+
+        for (AlloyMaterials.Alloy alloy : AlloyMaterials.ALL) {
+            String id = alloy.id();
+            tag(cTag("ingots/" + id)).add(ModItems.ALLOYS.get(id).get());
+            copy(cBlockTag("storage_blocks/" + id), cTag("storage_blocks/" + id));
+        }
+
+        for (ComponentMaterials.ComponentItem component : ComponentMaterials.ALL) {
+            Item item = ModItems.COMPONENTS.get(component.id()).get();
+            tag(cTag(component.component().tagPath() + "/" + component.material())).add(item);
+            if (ComponentMaterials.RADIOACTIVE_MATERIALS.contains(component.material())) {
+                tag(ModItemTags.RADIOACTIVE).add(item);
             }
         }
 

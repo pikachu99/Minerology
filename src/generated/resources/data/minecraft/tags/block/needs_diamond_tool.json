@@ -191,6 +191,13 @@
     "minerology:nether_thyrium_ore",
     "minerology:end_thyrium_ore",
     "minerology:raw_thyrium_block",
-    "minerology:thyrium_block"
+    "minerology:thyrium_block",
+    "minerology:stainless_steel_block",
+    "minerology:signalum_block",
+    "minerology:damascus_steel_block",
+    "minerology:durasteel_block",
+    "minerology:lumium_block",
+    "minerology:enderium_block",
+    "minerology:manyullyn_block"
   ]
 }

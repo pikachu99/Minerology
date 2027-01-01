@@ -2,6 +2,7 @@ package com.theredinventor.minerology.registry;
 
 import com.theredinventor.minerology.Minerology;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Rarity;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -77,6 +78,8 @@ public final class ModItems {
 
     public static final Map<String, DeferredItem<Item>> GEMS = registerGems();
     public static final Map<String, MysticalMetalItems> MYSTICAL_METALS = registerMysticalMetals();
+    public static final Map<String, DeferredItem<Item>> ALLOYS = registerAlloys();
+    public static final Map<String, DeferredItem<Item>> COMPONENTS = registerComponents();
 
     private static Map<String, DeferredItem<Item>> registerGems() {
         Map<String, DeferredItem<Item>> gems = new LinkedHashMap<>();
@@ -99,6 +102,29 @@ public final class ModItems {
             metals.put(metal.id(), new MysticalMetalItems(ingot, raw));
         }
         return Collections.unmodifiableMap(metals);
+    }
+
+    private static Map<String, DeferredItem<Item>> registerAlloys() {
+        Map<String, DeferredItem<Item>> alloys = new LinkedHashMap<>();
+        for (AlloyMaterials.Alloy alloy : AlloyMaterials.ALL) {
+            Item.Properties properties = new Item.Properties().rarity(alloy.rarity());
+            if (alloy.fireResistant()) {
+                properties.fireResistant();
+            }
+            alloys.put(alloy.id(), ITEMS.register(alloy.id() + "_ingot", () -> new Item(properties)));
+        }
+        return Collections.unmodifiableMap(alloys);
+    }
+
+    private static Map<String, DeferredItem<Item>> registerComponents() {
+        Map<String, DeferredItem<Item>> components = new LinkedHashMap<>();
+        for (ComponentMaterials.ComponentItem component : ComponentMaterials.ALL) {
+            DeferredItem<Item> item = component.id().equals("tin_nugget")
+                    ? TIN_NUGGET
+                    : ITEMS.register(component.id(), () -> new Item(new Item.Properties()));
+            components.put(component.id(), item);
+        }
+        return Collections.unmodifiableMap(components);
     }
 
     public record MysticalMetalItems(DeferredItem<Item> ingot, Optional<DeferredItem<Item>> raw) {

@@ -1,3 +1,28 @@
 {
-  "values": []
+  "values": [
+    "minerology:actinium_dust",
+    "minerology:actinium_nugget",
+    "minerology:actinium_rod",
+    "minerology:plutonium_dust",
+    "minerology:plutonium_nugget",
+    "minerology:plutonium_plate",
+    "minerology:plutonium_rod",
+    "minerology:polonium_dust",
+    "minerology:polonium_nugget",
+    "minerology:polonium_rod",
+    "minerology:promethium_dust",
+    "minerology:promethium_nugget",
+    "minerology:promethium_rod",
+    "minerology:radium_dust",
+    "minerology:radium_nugget",
+    "minerology:radium_rod",
+    "minerology:thorium_dust",
+    "minerology:thorium_nugget",
+    "minerology:thorium_plate",
+    "minerology:thorium_rod",
+    "minerology:uranium_dust",
+    "minerology:uranium_nugget",
+    "minerology:uranium_plate",
+    "minerology:uranium_rod"
+  ]
 }

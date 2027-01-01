@@ -1,6 +1,7 @@
 package com.theredinventor.minerology.registry;
 
 import com.theredinventor.minerology.Minerology;
+import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
@@ -381,6 +382,7 @@ public final class ModBlocks {
 
     public static final Map<String, GemBlocks> GEMS = registerGemBlocks();
     public static final Map<String, MysticalMetalBlocks> MYSTICAL_METALS = registerMysticalMetals();
+    public static final Map<String, DeferredBlock<Block>> ALLOYS = registerAlloyBlocks();
 
     private ModBlocks(){
     }
@@ -451,9 +453,47 @@ public final class ModBlocks {
     ) {
     }
 
+    private static Map<String, DeferredBlock<Block>> registerAlloyBlocks() {
+        Map<String, DeferredBlock<Block>> alloys = new LinkedHashMap<>();
+        for (AlloyMaterials.Alloy alloy : AlloyMaterials.ALL) {
+            DeferredBlock<Block> storage = registerBlock(
+                    alloy.id() + "_block",
+                    () -> {
+                        BlockBehaviour.Properties properties = BlockBehaviour.Properties.of()
+                                .strength(alloy.hardness(), alloy.blastResistance())
+                                .requiresCorrectToolForDrops()
+                                .sound(SoundType.METAL);
+                        if (alloy.lightLevel() > 0) {
+                            properties.lightLevel(state -> alloy.lightLevel());
+                        }
+                        return new Block(properties);
+                    },
+                    alloyItemProperties(alloy.rarity(), alloy.fireResistant())
+            );
+            alloys.put(alloy.id(), storage);
+        }
+        return Collections.unmodifiableMap(alloys);
+    }
+
+    private static Item.Properties alloyItemProperties(Rarity rarity, boolean fireResistant) {
+        Item.Properties properties = new Item.Properties().rarity(rarity);
+        if (fireResistant) {
+            properties.fireResistant();
+        }
+        return properties;
+    }
+
     private static <T extends Block> DeferredBlock<T> registerBlock(String name, java.util.function.Supplier<T> supplier) {
+        return registerBlock(name, supplier, new Item.Properties());
+    }
+
+    private static <T extends Block> DeferredBlock<T> registerBlock(
+            String name,
+            java.util.function.Supplier<T> supplier,
+            Item.Properties itemProperties
+    ) {
         DeferredBlock<T> registered = BLOCKS.register(name, supplier);
-        ModItems.ITEMS.register(name, () -> new BlockItem(registered.get(), new Item.Properties()));
+        ModItems.ITEMS.register(name, () -> new BlockItem(registered.get(), itemProperties));
         return registered;
     }
 

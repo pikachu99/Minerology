@@ -1,6 +1,7 @@
 package com.theredinventor.minerology.datagen;
 
 import com.theredinventor.minerology.Minerology;
+import com.theredinventor.minerology.registry.AlloyMaterials;
 import com.theredinventor.minerology.registry.ModBlocks;
 import com.theredinventor.minerology.registry.GemMaterials;
 import com.theredinventor.minerology.registry.MysticalMetals;
@@ -322,6 +323,7 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
 
         addGemTags();
         addMysticalMetalTags();
+        addAlloyTags();
     }
 
     private void addGemTags() {
@@ -384,6 +386,21 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
             if (harvestTag != null) {
                 tag(harvestTag).add(materialBlocks.toArray(Block[]::new));
             }
+        }
+    }
+
+    private void addAlloyTags() {
+        for (AlloyMaterials.Alloy alloy : AlloyMaterials.ALL) {
+            Block storage = ModBlocks.ALLOYS.get(alloy.id()).get();
+            tag(cTag("storage_blocks/" + alloy.id())).add(storage);
+            tag(BlockTags.MINEABLE_WITH_PICKAXE).add(storage);
+
+            TagKey<Block> harvestTag = switch (alloy.harvestLevel()) {
+                case STONE -> BlockTags.NEEDS_STONE_TOOL;
+                case IRON -> BlockTags.NEEDS_IRON_TOOL;
+                case DIAMOND, NETHERITE -> BlockTags.NEEDS_DIAMOND_TOOL;
+            };
+            tag(harvestTag).add(storage);
         }
     }
 

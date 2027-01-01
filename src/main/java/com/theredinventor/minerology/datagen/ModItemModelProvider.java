@@ -1,6 +1,7 @@
 package com.theredinventor.minerology.datagen;
 
 import com.theredinventor.minerology.Minerology;
+import com.theredinventor.minerology.registry.ComponentMaterials;
 import com.theredinventor.minerology.registry.GemMaterials;
 import com.theredinventor.minerology.registry.ModItems;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -32,8 +33,11 @@ public class ModItemModelProvider extends ItemModelProvider {
             }
 
             GemMaterials.Gem gem = GemMaterials.BY_ID.get(path);
+            ComponentMaterials.ComponentItem component = ComponentMaterials.BY_ID.get(path);
             if (gem != null) {
                 materialItem(item, path, gemItemTexture(gem));
+            } else if (component != null) {
+                materialItem(item, path, materialItemTexture(path));
             } else if (path.startsWith("raw_") || path.endsWith("_ingot") || path.endsWith("_nugget")) {
                 materialItem(item, path, materialItemTexture(path));
             }
@@ -58,16 +62,32 @@ public class ModItemModelProvider extends ItemModelProvider {
 
     private ResourceLocation materialItemTexture(String itemPath) {
         String material;
+        String suffix = "";
         if (itemPath.startsWith("raw_")) {
             material = itemPath.substring("raw_".length());
-        } else if (itemPath.endsWith("_ingot")) {
-            material = itemPath.substring(0, itemPath.length() - "_ingot".length());
-        } else if (itemPath.endsWith("_nugget")) {
-            material = itemPath.substring(0, itemPath.length() - "_nugget".length());
         } else {
-            throw new IllegalArgumentException("Unsupported material item path: " + itemPath);
+            suffix = findItemSuffix(itemPath);
+            if (suffix.isEmpty()) {
+                throw new IllegalArgumentException("Unsupported material item path: " + itemPath);
+            }
+            material = itemPath.substring(0, itemPath.length() - suffix.length());
+        }
+
+        GemMaterials.Gem gem = GemMaterials.BY_ID.get(material);
+        if (gem != null) {
+            String textureName = gem.textureName() + suffix;
+            return modLoc("item/" + gem.textureFolder() + "/" + textureName);
         }
         return modLoc("item/" + material + "/" + itemPath);
+    }
+
+    private String findItemSuffix(String itemPath) {
+        for (String suffix : new String[] {"_ingot", "_nugget", "_dust", "_gear", "_rod", "_plate", "_wire"}) {
+            if (itemPath.endsWith(suffix)) {
+                return suffix;
+            }
+        }
+        return "";
     }
 
     private boolean hasTexture(ResourceLocation texture) {

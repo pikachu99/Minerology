@@ -148,6 +148,12 @@
     "minerology:deepslate_zircon_ore",
     "minerology:nether_zircon_ore",
     "minerology:end_zircon_ore",
-    "minerology:zircon_block"
+    "minerology:zircon_block",
+    "minerology:bronze_block",
+    "minerology:steel_block",
+    "minerology:electrum_block",
+    "minerology:invar_block",
+    "minerology:constantan_block",
+    "minerology:electrical_steel_block"
   ]
 }

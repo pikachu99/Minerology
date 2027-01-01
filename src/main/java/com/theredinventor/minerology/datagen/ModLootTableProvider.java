@@ -4,6 +4,7 @@ import com.theredinventor.minerology.registry.ModBlocks;
 import com.theredinventor.minerology.registry.ModItems;
 import com.theredinventor.minerology.registry.GemMaterials;
 import com.theredinventor.minerology.registry.MysticalMetals;
+import com.theredinventor.minerology.registry.AlloyMaterials;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
@@ -224,6 +225,10 @@ public class ModLootTableProvider extends LootTableProvider {
                     dropSelf(metalBlocks.rawStorage().orElseThrow().get());
                 }
                 dropSelf(metalBlocks.storage().get());
+            }
+
+            for (AlloyMaterials.Alloy alloy : AlloyMaterials.ALL) {
+                dropSelf(ModBlocks.ALLOYS.get(alloy.id()).get());
             }
         }
 

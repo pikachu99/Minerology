@@ -1,6 +1,8 @@
 package com.theredinventor.minerology.datagen;
 
 import com.theredinventor.minerology.Minerology;
+import com.theredinventor.minerology.registry.AlloyMaterials;
+import com.theredinventor.minerology.registry.ComponentMaterials;
 import com.theredinventor.minerology.registry.GemMaterials;
 import com.theredinventor.minerology.registry.MysticalMetals;
 import com.theredinventor.minerology.registry.ModBlocks;
@@ -227,7 +229,6 @@ public class ModLanguageProvider extends LanguageProvider {
         addBlock(ModBlocks.TIN_BLOCK, "Block of Tin");
         addItem(ModItems.RAW_TIN, "Raw Tin");
         addItem(ModItems.TIN_INGOT, "Tin Ingot");
-        addItem(ModItems.TIN_NUGGET, "Tin Nugget");
 
         addBlock(ModBlocks.TITANIUM_ORE, "Titanium Ore");
         addBlock(ModBlocks.DEEPSLATE_TITANIUM_ORE, "Deepslate Titanium Ore");
@@ -304,5 +305,27 @@ public class ModLanguageProvider extends LanguageProvider {
             addBlock(metalBlocks.storage(), "Block of " + name);
             addItem(metalItems.ingot(), name + " Ingot");
         }
+
+        for (AlloyMaterials.Alloy alloy : AlloyMaterials.ALL) {
+            String name = displayName(alloy.id());
+            addBlock(ModBlocks.ALLOYS.get(alloy.id()), "Block of " + name);
+            addItem(ModItems.ALLOYS.get(alloy.id()), name + " Ingot");
+        }
+
+        for (ComponentMaterials.ComponentItem component : ComponentMaterials.ALL) {
+            addItem(ModItems.COMPONENTS.get(component.id()),
+                    displayName(component.material()) + " " + displayName(component.component().suffix()));
+        }
+    }
+
+    private static String displayName(String id) {
+        StringBuilder name = new StringBuilder();
+        for (String part : id.split("_")) {
+            if (name.length() > 0) {
+                name.append(' ');
+            }
+            name.append(Character.toUpperCase(part.charAt(0))).append(part.substring(1));
+        }
+        return name.toString();
     }
 }

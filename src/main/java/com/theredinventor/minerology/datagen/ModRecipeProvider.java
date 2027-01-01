@@ -1,11 +1,14 @@
 package com.theredinventor.minerology.datagen;
 
 import com.theredinventor.minerology.Minerology;
+import com.theredinventor.minerology.registry.AlloyMaterials;
+import com.theredinventor.minerology.registry.ComponentMaterials;
 import com.theredinventor.minerology.registry.GemMaterials;
 import com.theredinventor.minerology.registry.MysticalMetals;
 import com.theredinventor.minerology.registry.ModBlocks;
 import com.theredinventor.minerology.registry.ModItems;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.*;
@@ -16,6 +19,7 @@ import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.ItemLike;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
 
 public class ModRecipeProvider extends RecipeProvider {
@@ -171,6 +175,43 @@ public class ModRecipeProvider extends RecipeProvider {
                         RecipeCategory.BUILDING_BLOCKS, RecipeCategory.MISC, metal.id() + "_ingot");
             }
         }
+
+        for (AlloyMaterials.Alloy alloy : AlloyMaterials.ALL) {
+            ItemLike ingot = ModItems.ALLOYS.get(alloy.id()).get();
+            ShapelessRecipeBuilder alloying = ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ingot);
+            for (AlloyMaterials.IngredientSpec ingredient : alloy.ingredients()) {
+                if (ingredient.tag() != null) {
+                    alloying.requires(Ingredient.of(ingredient.tag()), ingredient.count());
+                } else {
+                    alloying.requires(ingredient.item(), ingredient.count());
+                }
+            }
+
+            AlloyMaterials.IngredientSpec unlockIngredient = alloy.ingredients().get(0);
+            if (unlockIngredient.tag() != null) {
+                alloying.unlockedBy("has_" + alloy.id() + "_ingredient", has(unlockIngredient.tag()));
+            } else {
+                alloying.unlockedBy("has_" + alloy.id() + "_ingredient", has(unlockIngredient.item()));
+            }
+            alloying.save(output, Minerology.MODID + ":" + alloy.id() + "_from_alloying");
+
+            storageBlockRecipes(output, cTag("ingots/" + alloy.id()), ingot,
+                    ModBlocks.ALLOYS.get(alloy.id()).get(),
+                    RecipeCategory.BUILDING_BLOCKS, RecipeCategory.MISC, alloy.id() + "_ingot");
+        }
+
+        for (ComponentMaterials.ComponentItem component : ComponentMaterials.ALL) {
+            ItemLike item = ModItems.COMPONENTS.get(component.id()).get();
+            Optional<ItemLike> ingot = findMaterialIngot(component.material());
+            if (component.component() == ComponentMaterials.Component.NUGGET) {
+                ItemLike materialIngot = ingot.orElseThrow(() ->
+                        new IllegalStateException("No matching ingot registered for " + component.id()));
+                registerNuggetRecipes(output, component.material(), item, materialIngot);
+            } else if (component.component() == ComponentMaterials.Component.DUST && ingot.isPresent()) {
+                registerOreCooking(output, item, ingot.get(), 0.7F, 200, 100,
+                        component.material() + "_ingot");
+            }
+        }
     }
 
     private static TagKey<Item> cGemTag(String gemId) {
@@ -179,6 +220,45 @@ public class ModRecipeProvider extends RecipeProvider {
 
     private static TagKey<Item> cTag(String path) {
         return TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", path));
+    }
+
+    private static Optional<ItemLike> findMaterialIngot(String material) {
+        ResourceLocation modIngot = ResourceLocation.fromNamespaceAndPath(
+                Minerology.MODID,
+                material + "_ingot"
+        );
+        Optional<ItemLike> registeredIngot = BuiltInRegistries.ITEM.getOptional(modIngot)
+                .map(item -> (ItemLike) item);
+        if (registeredIngot.isPresent()) {
+            return registeredIngot;
+        }
+
+        ResourceLocation vanillaIngot = ResourceLocation.fromNamespaceAndPath(
+                "minecraft",
+                material + "_ingot"
+        );
+        return BuiltInRegistries.ITEM.getOptional(vanillaIngot).map(item -> (ItemLike) item);
+    }
+
+    private static void registerNuggetRecipes(
+            RecipeOutput output,
+            String material,
+            ItemLike nugget,
+            ItemLike ingot
+    ) {
+        TagKey<Item> nuggetTag = cTag("nuggets/" + material);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ingot)
+                .pattern("###")
+                .pattern("###")
+                .pattern("###")
+                .define('#', nuggetTag)
+                .unlockedBy("has_nugget", has(nuggetTag))
+                .save(output, Minerology.MODID + ":" + material + "_ingot_from_nuggets");
+
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, nugget, 9)
+                .requires(ingot)
+                .unlockedBy("has_ingot", has(ingot))
+                .save(output, Minerology.MODID + ":" + material + "_nuggets_from_ingot");
     }
 
     private static void registerMaterialRecipes(

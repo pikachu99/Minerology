@@ -503,6 +503,21 @@
     "minerology:nether_vibranium_ore",
     "minerology:end_vibranium_ore",
     "minerology:raw_vibranium_block",
-    "minerology:vibranium_block"
+    "minerology:vibranium_block",
+    "minerology:brass_block",
+    "minerology:bronze_block",
+    "minerology:steel_block",
+    "minerology:electrum_block",
+    "minerology:invar_block",
+    "minerology:constantan_block",
+    "minerology:stainless_steel_block",
+    "minerology:electrical_steel_block",
+    "minerology:rose_gold_block",
+    "minerology:signalum_block",
+    "minerology:damascus_steel_block",
+    "minerology:durasteel_block",
+    "minerology:lumium_block",
+    "minerology:enderium_block",
+    "minerology:manyullyn_block"
   ]
 }

@@ -88,6 +88,8 @@
     "minerology:deepslate_turquoise_ore",
     "minerology:nether_turquoise_ore",
     "minerology:end_turquoise_ore",
-    "minerology:turquoise_block"
+    "minerology:turquoise_block",
+    "minerology:brass_block",
+    "minerology:rose_gold_block"
   ]
 }
