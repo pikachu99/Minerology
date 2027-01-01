@@ -1,11 +1,13 @@
 package com.theredinventor.minerology.worldgen;
 
 import com.theredinventor.minerology.Minerology;
+import com.theredinventor.minerology.registry.GemMaterials;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.level.levelgen.VerticalAnchor;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 import net.minecraft.world.level.levelgen.placement.BiomeFilter;
@@ -133,6 +135,23 @@ public final class ModPlacedFeatures {
         registerMaterial(context, configured, "uranium");
         registerMaterial(context, configured, "zinc");
         registerMaterial(context, configured, "zirconium");
+
+        for (GemMaterials.Gem gem : GemMaterials.ALL) {
+            if (!gem.oreBearing() || gem.worldgenDimension() == GemMaterials.WorldgenDimension.NONE) {
+                continue;
+            }
+            boolean nether = gem.worldgenDimension() == GemMaterials.WorldgenDimension.NETHER;
+            String dimension = nether ? "nether" : "overworld";
+            ResourceKey<ConfiguredFeature<?, ?>> configuredKey = ResourceKey.create(Registries.CONFIGURED_FEATURE,
+                    ResourceLocation.fromNamespaceAndPath(Minerology.MODID, gem.id() + "_ore_" + dimension));
+            int minY = nether ? Math.max(0, gem.minY()) : gem.minY();
+            int maxY = nether ? Math.min(127, gem.maxY()) : gem.maxY();
+            register(context, key(gem.id() + "_ore_" + dimension), configured.getOrThrow(configuredKey),
+                    orePlacement(
+                            CountPlacement.of(UniformInt.of((int) Math.floor(gem.frequency()), (int) Math.ceil(gem.frequency()))),
+                            HeightRangePlacement.uniform(VerticalAnchor.absolute(minY), VerticalAnchor.absolute(maxY))
+                    ));
+        }
     }
 
     private static void registerMaterial(BootstrapContext<PlacedFeature> context, HolderGetter<ConfiguredFeature<?, ?>> configured, String name) {

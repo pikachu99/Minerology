@@ -1,6 +1,7 @@
 package com.theredinventor.minerology.datagen;
 
 import com.theredinventor.minerology.Minerology;
+import com.theredinventor.minerology.registry.GemMaterials;
 import com.theredinventor.minerology.registry.ModItemTags;
 import com.theredinventor.minerology.registry.ModItems;
 import net.minecraft.core.HolderLookup;
@@ -315,8 +316,22 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         tag(C_INGOTS_ZIRCONIUM).add(ModItems.ZIRCONIUM_INGOT.get());
         tag(C_RAW_MATERIALS_ZIRCONIUM).add(ModItems.RAW_ZIRCONIUM.get());
 
+        for (GemMaterials.Gem gem : GemMaterials.ALL) {
+            String id = gem.id();
+            tag(cTag("gems/" + id)).add(ModItems.GEMS.get(id).get());
+            copy(cBlockTag("storage_blocks/" + id), cTag("storage_blocks/" + id));
+            if (gem.oreBearing()) {
+                copy(cBlockTag("ores/" + id), cTag("ores/" + id));
+                copy(cBlockTag("ores/deepslate_" + id), cTag("ores/deepslate_" + id));
+            }
+        }
+
         tag(ItemTags.TRIM_MATERIALS);
         tag(ModItemTags.RADIOACTIVE);
+    }
+
+    private static TagKey<Block> cBlockTag(String path) {
+        return TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath("c", path));
     }
 
     private static TagKey<Item> cTag(String path) {

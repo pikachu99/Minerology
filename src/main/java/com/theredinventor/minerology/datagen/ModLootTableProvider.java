@@ -2,6 +2,7 @@ package com.theredinventor.minerology.datagen;
 
 import com.theredinventor.minerology.registry.ModBlocks;
 import com.theredinventor.minerology.registry.ModItems;
+import com.theredinventor.minerology.registry.GemMaterials;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
@@ -201,6 +202,16 @@ public class ModLootTableProvider extends LootTableProvider {
             dropSelf(ModBlocks.RAW_ZINC_BLOCK.get());
             dropSelf(ModBlocks.ZIRCONIUM_BLOCK.get());
             dropSelf(ModBlocks.RAW_ZIRCONIUM_BLOCK.get());
+
+            for (GemMaterials.Gem gem : GemMaterials.ALL) {
+                ModBlocks.GemBlocks gemBlocks = ModBlocks.GEMS.get(gem.id());
+                if (gem.oreBearing()) {
+                    for (var ore : gemBlocks.ores().values()) {
+                        add(ore.get(), block -> createOreDrop(ore.get(), ModItems.GEMS.get(gem.id()).get()));
+                    }
+                }
+                dropSelf(gemBlocks.storage().get());
+            }
         }
 
         @Override

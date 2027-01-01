@@ -1,6 +1,7 @@
 package com.theredinventor.minerology.datagen;
 
 import com.theredinventor.minerology.Minerology;
+import com.theredinventor.minerology.registry.GemMaterials;
 import com.theredinventor.minerology.registry.ModBlocks;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
@@ -81,11 +82,20 @@ public class ModBlockStateProvider extends BlockStateProvider {
                 break;
             }
         }
+        if (oreTextureName.endsWith("_ore")) {
+            String gemId = oreTextureName.substring(0, oreTextureName.length() - "_ore".length());
+            GemMaterials.Gem gem = GemMaterials.BY_ID.get(gemId);
+            if (gem != null) {
+                oreTextureName = gem.textureName() + "_ore";
+            }
+        }
         return modLoc("block/overlays/" + oreTextureName);
     }
 
     private ResourceLocation storageTexture(String blockPath) {
-        return modLoc("block/storage/" + blockPath);
+        String textureName = blockPath.substring(0, blockPath.length() - "_block".length());
+        GemMaterials.Gem gem = GemMaterials.BY_ID.get(textureName);
+        return modLoc("block/storage/" + (gem == null ? textureName : gem.textureName()) + "_block");
     }
 
     private boolean hasTexture(ResourceLocation texture) {

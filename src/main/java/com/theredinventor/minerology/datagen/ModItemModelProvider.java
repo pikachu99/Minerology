@@ -1,6 +1,7 @@
 package com.theredinventor.minerology.datagen;
 
 import com.theredinventor.minerology.Minerology;
+import com.theredinventor.minerology.registry.GemMaterials;
 import com.theredinventor.minerology.registry.ModItems;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
@@ -28,16 +29,18 @@ public class ModItemModelProvider extends ItemModelProvider {
 
             if (path.endsWith("_block") || path.endsWith("_ore")) {
                 continue;
-            } else if (path.equals("pearl")) {
-                basicItem(item);
+            }
+
+            GemMaterials.Gem gem = GemMaterials.BY_ID.get(path);
+            if (gem != null) {
+                materialItem(item, path, gemItemTexture(gem));
             } else if (path.startsWith("raw_") || path.endsWith("_ingot") || path.endsWith("_nugget")) {
-                materialItem(item, path);
+                materialItem(item, path, materialItemTexture(path));
             }
         }
     }
 
-    private void materialItem(Item item, String itemPath) {
-        ResourceLocation texture = materialItemTexture(itemPath);
+    private void materialItem(Item item, String itemPath, ResourceLocation texture) {
         if (!hasTexture(texture)) {
             Minerology.LOGGER.warn("No item texture at {}; skipping model for {}", texture, itemPath);
             return;
@@ -47,6 +50,10 @@ public class ModItemModelProvider extends ItemModelProvider {
         getBuilder(itemId.toString())
                 .parent(new ModelFile.UncheckedModelFile(mcLoc("item/generated")))
                 .texture("layer0", texture);
+    }
+
+    private ResourceLocation gemItemTexture(GemMaterials.Gem gem) {
+        return modLoc("item/" + gem.textureFolder() + "/" + gem.textureName());
     }
 
     private ResourceLocation materialItemTexture(String itemPath) {

@@ -2,6 +2,7 @@ package com.theredinventor.minerology.datagen;
 
 import com.theredinventor.minerology.Minerology;
 import com.theredinventor.minerology.registry.ModBlocks;
+import com.theredinventor.minerology.registry.GemMaterials;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
@@ -13,6 +14,8 @@ import net.neoforged.neoforge.common.data.BlockTagsProvider;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
 public class ModBlockTagsProvider extends BlockTagsProvider {
@@ -315,6 +318,40 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                 .add(ModBlocks.TITANIUM_ORE.get(), ModBlocks.DEEPSLATE_TITANIUM_ORE.get(), ModBlocks.NETHER_TITANIUM_ORE.get(), ModBlocks.END_TITANIUM_ORE.get(), ModBlocks.RAW_TITANIUM_BLOCK.get(), ModBlocks.TITANIUM_BLOCK.get())
                 .add(ModBlocks.TUNGSTEN_ORE.get(), ModBlocks.DEEPSLATE_TUNGSTEN_ORE.get(), ModBlocks.NETHER_TUNGSTEN_ORE.get(), ModBlocks.END_TUNGSTEN_ORE.get(), ModBlocks.RAW_TUNGSTEN_BLOCK.get(), ModBlocks.TUNGSTEN_BLOCK.get())
                 .add(ModBlocks.URANIUM_ORE.get(), ModBlocks.DEEPSLATE_URANIUM_ORE.get(), ModBlocks.NETHER_URANIUM_ORE.get(), ModBlocks.END_URANIUM_ORE.get(), ModBlocks.RAW_URANIUM_BLOCK.get(), ModBlocks.URANIUM_BLOCK.get());
+
+        addGemTags();
+    }
+
+    private void addGemTags() {
+        for (GemMaterials.Gem gem : GemMaterials.ALL) {
+            ModBlocks.GemBlocks gemBlocks = ModBlocks.GEMS.get(gem.id());
+            List<Block> materialBlocks = new ArrayList<>();
+
+            if (gem.oreBearing()) {
+                Block ore = gemBlocks.ores().get("ore").get();
+                Block deepslateOre = gemBlocks.ores().get("deepslate_ore").get();
+                Block netherOre = gemBlocks.ores().get("nether_ore").get();
+                Block endOre = gemBlocks.ores().get("end_ore").get();
+                tag(cTag("ores/" + gem.id())).add(ore, netherOre, endOre);
+                tag(cTag("ores/deepslate_" + gem.id())).add(deepslateOre);
+                materialBlocks.addAll(List.of(ore, deepslateOre, netherOre, endOre));
+            }
+
+            Block storage = gemBlocks.storage().get();
+            tag(cTag("storage_blocks/" + gem.id())).add(storage);
+            materialBlocks.add(storage);
+            tag(BlockTags.MINEABLE_WITH_PICKAXE).add(materialBlocks.toArray(Block[]::new));
+
+            TagKey<Block> harvestTag = switch (gem.harvestLevel()) {
+                case WOOD -> null;
+                case STONE -> BlockTags.NEEDS_STONE_TOOL;
+                case IRON -> BlockTags.NEEDS_IRON_TOOL;
+                case DIAMOND, NETHERITE -> BlockTags.NEEDS_DIAMOND_TOOL;
+            };
+            if (harvestTag != null) {
+                tag(harvestTag).add(materialBlocks.toArray(Block[]::new));
+            }
+        }
     }
 
     private static TagKey<Block> cTag(String path) {

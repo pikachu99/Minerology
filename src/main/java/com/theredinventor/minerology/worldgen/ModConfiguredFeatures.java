@@ -1,6 +1,7 @@
 package com.theredinventor.minerology.worldgen;
 
 import com.theredinventor.minerology.Minerology;
+import com.theredinventor.minerology.registry.GemMaterials;
 import com.theredinventor.minerology.registry.ModBlocks;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
@@ -165,6 +166,25 @@ public final class ModConfiguredFeatures {
                 ZINC_ORE_OVERWORLD, ZINC_ORE_NETHER, ZINC_ORE_END, stoneReplaceables, deepslateReplaceables, netherrackReplaceables, endStoneReplaceables);
         registerMaterial(context, ModBlocks.ZIRCONIUM_ORE, ModBlocks.DEEPSLATE_ZIRCONIUM_ORE, ModBlocks.NETHER_ZIRCONIUM_ORE, ModBlocks.END_ZIRCONIUM_ORE,
                 ZIRCONIUM_ORE_OVERWORLD, ZIRCONIUM_ORE_NETHER, ZIRCONIUM_ORE_END, stoneReplaceables, deepslateReplaceables, netherrackReplaceables, endStoneReplaceables);
+
+        for (GemMaterials.Gem gem : GemMaterials.ALL) {
+            if (!gem.oreBearing() || gem.worldgenDimension() == GemMaterials.WorldgenDimension.NONE) {
+                continue;
+            }
+            ModBlocks.GemBlocks gemBlocks = ModBlocks.GEMS.get(gem.id());
+            if (gem.worldgenDimension() == GemMaterials.WorldgenDimension.OVERWORLD) {
+                List<OreConfiguration.TargetBlockState> targets = List.of(
+                        OreConfiguration.target(stoneReplaceables, gemBlocks.ores().get("ore").get().defaultBlockState()),
+                        OreConfiguration.target(deepslateReplaceables, gemBlocks.ores().get("deepslate_ore").get().defaultBlockState())
+                );
+                register(context, key(gem.id() + "_ore_overworld"), Feature.ORE,
+                        new OreConfiguration(targets, gem.veinSize()));
+            } else if (gem.worldgenDimension() == GemMaterials.WorldgenDimension.NETHER) {
+                register(context, key(gem.id() + "_ore_nether"), Feature.ORE,
+                        new OreConfiguration(netherrackReplaceables,
+                                gemBlocks.ores().get("nether_ore").get().defaultBlockState(), gem.veinSize()));
+            }
+        }
     }
 
     private static void registerMaterial(

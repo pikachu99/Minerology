@@ -1,11 +1,14 @@
 package com.theredinventor.minerology.datagen;
 
 import com.theredinventor.minerology.Minerology;
+import com.theredinventor.minerology.registry.GemMaterials;
 import com.theredinventor.minerology.registry.ModBlocks;
 import com.theredinventor.minerology.registry.ModItems;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.*;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.crafting.Ingredient;
@@ -133,6 +136,22 @@ public class ModRecipeProvider extends RecipeProvider {
                 List.of(ModBlocks.ZIRCONIUM_ORE.get(), ModBlocks.DEEPSLATE_ZIRCONIUM_ORE.get(), ModBlocks.NETHER_ZIRCONIUM_ORE.get(), ModBlocks.END_ZIRCONIUM_ORE.get()),
                 ModItemTagsProvider.C_INGOTS_ZIRCONIUM, ModBlocks.ZIRCONIUM_BLOCK.get(),
                 ModItemTagsProvider.C_RAW_MATERIALS_ZIRCONIUM, ModBlocks.RAW_ZIRCONIUM_BLOCK.get());
+
+        for (GemMaterials.Gem gem : GemMaterials.ALL) {
+            ItemLike gemItem = ModItems.GEMS.get(gem.id()).get();
+            ModBlocks.GemBlocks gemBlocks = ModBlocks.GEMS.get(gem.id());
+            if (gem.oreBearing()) {
+                for (var ore : gemBlocks.ores().values()) {
+                    registerOreCooking(output, ore.get(), gemItem, 0.7F, 200, 100, gem.id());
+                }
+            }
+            storageBlockRecipes(output, cGemTag(gem.id()), gemItem, gemBlocks.storage().get(),
+                    RecipeCategory.BUILDING_BLOCKS, RecipeCategory.MISC, gem.id());
+        }
+    }
+
+    private static TagKey<Item> cGemTag(String gemId) {
+        return TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", "gems/" + gemId));
     }
 
     private static void registerMaterialRecipes(

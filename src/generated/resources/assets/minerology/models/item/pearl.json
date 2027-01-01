@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "minerology:item/pearl"
+    "layer0": "minerology:item/pearl/pearl"
   }
 }

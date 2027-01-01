@@ -10,6 +10,10 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
+import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.Map;
+
 public final class ModBlocks {
     public static final DeferredRegister.Blocks BLOCKS =
             DeferredRegister.createBlocks(Minerology.MODID);
@@ -374,7 +378,35 @@ public final class ModBlocks {
     public static final DeferredBlock<Block> ZIRCONIUM_BLOCK = registerBlock("zirconium_block",
             () -> new Block(BlockBehaviour.Properties.of().strength(4.5f, 6.0f).requiresCorrectToolForDrops().sound(SoundType.METAL)));
 
+    public static final Map<String, GemBlocks> GEMS = registerGemBlocks();
+
     private ModBlocks(){
+    }
+
+    private static Map<String, GemBlocks> registerGemBlocks() {
+        Map<String, GemBlocks> gems = new LinkedHashMap<>();
+        for (GemMaterials.Gem gem : GemMaterials.ALL) {
+            Map<String, DeferredBlock<Block>> ores = new LinkedHashMap<>();
+            if (gem.oreBearing()) {
+                ores.put("ore", registerGemBlock(gem, gem.id() + "_ore", SoundType.STONE));
+                ores.put("deepslate_ore", registerGemBlock(gem, "deepslate_" + gem.id() + "_ore", SoundType.DEEPSLATE));
+                ores.put("nether_ore", registerGemBlock(gem, "nether_" + gem.id() + "_ore", SoundType.NETHERRACK));
+                ores.put("end_ore", registerGemBlock(gem, "end_" + gem.id() + "_ore", SoundType.STONE));
+            }
+            DeferredBlock<Block> storage = registerGemBlock(gem, gem.id() + "_block", SoundType.METAL);
+            gems.put(gem.id(), new GemBlocks(Collections.unmodifiableMap(ores), storage));
+        }
+        return Collections.unmodifiableMap(gems);
+    }
+
+    private static DeferredBlock<Block> registerGemBlock(GemMaterials.Gem gem, String name, SoundType sound) {
+        return registerBlock(name, () -> new Block(BlockBehaviour.Properties.of()
+                .strength(gem.hardness(), gem.blastResistance())
+                .requiresCorrectToolForDrops()
+                .sound(sound)));
+    }
+
+    public record GemBlocks(Map<String, DeferredBlock<Block>> ores, DeferredBlock<Block> storage) {
     }
 
     private static <T extends Block> DeferredBlock<T> registerBlock(String name, java.util.function.Supplier<T> supplier) {

@@ -6,6 +6,10 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
+import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.Map;
+
 public final class ModItems {
     public static final DeferredRegister.Items ITEMS =
             DeferredRegister.createItems(Minerology.MODID);
@@ -69,6 +73,19 @@ public final class ModItems {
     public static final DeferredItem<Item> ZINC_INGOT = ITEMS.register("zinc_ingot", () -> new Item(new Item.Properties()));
     public static final DeferredItem<Item> RAW_ZIRCONIUM = ITEMS.register("raw_zirconium", () -> new Item(new Item.Properties()));
     public static final DeferredItem<Item> ZIRCONIUM_INGOT = ITEMS.register("zirconium_ingot", () -> new Item(new Item.Properties()));
+
+    public static final Map<String, DeferredItem<Item>> GEMS = registerGems();
+
+    private static Map<String, DeferredItem<Item>> registerGems() {
+        Map<String, DeferredItem<Item>> gems = new LinkedHashMap<>();
+        for (GemMaterials.Gem gem : GemMaterials.ALL) {
+            DeferredItem<Item> item = gem.id().equals("pearl")
+                    ? PEARL
+                    : ITEMS.register(gem.id(), () -> new Item(new Item.Properties()));
+            gems.put(gem.id(), item);
+        }
+        return Collections.unmodifiableMap(gems);
+    }
 
     private ModItems(){
     }

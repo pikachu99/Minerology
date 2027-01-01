@@ -1,6 +1,7 @@
 package com.theredinventor.minerology.datagen;
 
 import com.theredinventor.minerology.Minerology;
+import com.theredinventor.minerology.registry.GemMaterials;
 import com.theredinventor.minerology.registry.ModBlocks;
 import com.theredinventor.minerology.registry.ModItems;
 import net.minecraft.data.PackOutput;
@@ -271,5 +272,20 @@ public class ModLanguageProvider extends LanguageProvider {
         addBlock(ModBlocks.RAW_ZIRCONIUM_BLOCK, "Block of Raw Zirconium");
         addItem(ModItems.ZIRCONIUM_INGOT, "Zirconium Ingot");
         addItem(ModItems.RAW_ZIRCONIUM, "Raw Zirconium");
+
+        for (GemMaterials.Gem gem : GemMaterials.ALL) {
+            String name = Character.toUpperCase(gem.id().charAt(0)) + gem.id().substring(1);
+            ModBlocks.GemBlocks gemBlocks = ModBlocks.GEMS.get(gem.id());
+            if (gem.oreBearing()) {
+                addBlock(gemBlocks.ores().get("ore"), name + " Ore");
+                addBlock(gemBlocks.ores().get("deepslate_ore"), "Deepslate " + name + " Ore");
+                addBlock(gemBlocks.ores().get("nether_ore"), "Nether " + name + " Ore");
+                addBlock(gemBlocks.ores().get("end_ore"), "End " + name + " Ore");
+            }
+            addBlock(gemBlocks.storage(), "Block of " + name);
+            if (!gem.id().equals("pearl")) {
+                addItem(ModItems.GEMS.get(gem.id()), name);
+            }
+        }
     }
 }

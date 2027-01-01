@@ -1,6 +1,7 @@
 package com.theredinventor.minerology.worldgen;
 
 import com.theredinventor.minerology.Minerology;
+import com.theredinventor.minerology.registry.GemMaterials;
 import com.theredinventor.minerology.worldgen.biome.ConditionalAddFeaturesBiomeModifier;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderSet;
@@ -159,6 +160,24 @@ public final class ModBiomeModifiers {
                 ModPlacedFeatures.ZINC_ORE_OVERWORLD, ModPlacedFeatures.ZINC_ORE_NETHER, ModPlacedFeatures.ZINC_ORE_END);
         registerMaterial(context, biomes, placed, "zirconium",
                 ModPlacedFeatures.ZIRCONIUM_ORE_OVERWORLD, ModPlacedFeatures.ZIRCONIUM_ORE_NETHER, ModPlacedFeatures.ZIRCONIUM_ORE_END);
+
+        for (GemMaterials.Gem gem : GemMaterials.ALL) {
+            if (!gem.oreBearing() || gem.worldgenDimension() == GemMaterials.WorldgenDimension.NONE) {
+                continue;
+            }
+            boolean nether = gem.worldgenDimension() == GemMaterials.WorldgenDimension.NETHER;
+            String dimension = nether ? "nether" : "overworld";
+            ResourceKey<PlacedFeature> featureKey = ResourceKey.create(Registries.PLACED_FEATURE,
+                    ResourceLocation.fromNamespaceAndPath(Minerology.MODID, gem.id() + "_ore_" + dimension));
+            context.register(key("add_" + gem.id() + "_ore_" + dimension), new ConditionalAddFeaturesBiomeModifier(
+                    biomes.getOrThrow(nether ? BiomeTags.IS_NETHER : BiomeTags.IS_OVERWORLD),
+                    HolderSet.direct(placed.getOrThrow(featureKey)),
+                    GenerationStep.Decoration.UNDERGROUND_ORES,
+                    nether
+                            ? ConditionalAddFeaturesBiomeModifier.DimensionToggle.NETHER
+                            : ConditionalAddFeaturesBiomeModifier.DimensionToggle.ALWAYS
+            ));
+        }
     }
 
     private static void registerMaterial(
