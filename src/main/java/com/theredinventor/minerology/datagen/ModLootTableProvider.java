@@ -3,6 +3,7 @@ package com.theredinventor.minerology.datagen;
 import com.theredinventor.minerology.registry.ModBlocks;
 import com.theredinventor.minerology.registry.ModItems;
 import com.theredinventor.minerology.registry.GemMaterials;
+import com.theredinventor.minerology.registry.MysticalMetals;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
@@ -211,6 +212,18 @@ public class ModLootTableProvider extends LootTableProvider {
                     }
                 }
                 dropSelf(gemBlocks.storage().get());
+            }
+
+            for (MysticalMetals.Metal metal : MysticalMetals.ALL) {
+                ModBlocks.MysticalMetalBlocks metalBlocks = ModBlocks.MYSTICAL_METALS.get(metal.id());
+                ModItems.MysticalMetalItems metalItems = ModItems.MYSTICAL_METALS.get(metal.id());
+                if (metal.oreBearing()) {
+                    for (var ore : metalBlocks.ores().values()) {
+                        add(ore.get(), block -> createOreDrop(ore.get(), metalItems.raw().orElseThrow().get()));
+                    }
+                    dropSelf(metalBlocks.rawStorage().orElseThrow().get());
+                }
+                dropSelf(metalBlocks.storage().get());
             }
         }
 

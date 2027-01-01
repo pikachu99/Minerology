@@ -2,6 +2,7 @@ package com.theredinventor.minerology.worldgen;
 
 import com.theredinventor.minerology.Minerology;
 import com.theredinventor.minerology.registry.GemMaterials;
+import com.theredinventor.minerology.registry.MysticalMetals;
 import com.theredinventor.minerology.registry.ModBlocks;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
@@ -183,6 +184,31 @@ public final class ModConfiguredFeatures {
                 register(context, key(gem.id() + "_ore_nether"), Feature.ORE,
                         new OreConfiguration(netherrackReplaceables,
                                 gemBlocks.ores().get("nether_ore").get().defaultBlockState(), gem.veinSize()));
+            }
+        }
+
+        for (MysticalMetals.Metal metal : MysticalMetals.ALL) {
+            if (!metal.oreBearing() || metal.worldgenDimension() == MysticalMetals.WorldgenDimension.NONE) {
+                continue;
+            }
+            ModBlocks.MysticalMetalBlocks metalBlocks = ModBlocks.MYSTICAL_METALS.get(metal.id());
+            switch (metal.worldgenDimension()) {
+                case OVERWORLD -> {
+                    List<OreConfiguration.TargetBlockState> targets = List.of(
+                            OreConfiguration.target(stoneReplaceables, metalBlocks.ores().get("ore").get().defaultBlockState()),
+                            OreConfiguration.target(deepslateReplaceables, metalBlocks.ores().get("deepslate_ore").get().defaultBlockState())
+                    );
+                    register(context, key(metal.id() + "_ore_overworld"), Feature.ORE,
+                            new OreConfiguration(targets, metal.veinSize()));
+                }
+                case NETHER -> register(context, key(metal.id() + "_ore_nether"), Feature.ORE,
+                        new OreConfiguration(netherrackReplaceables,
+                                metalBlocks.ores().get("nether_ore").get().defaultBlockState(), metal.veinSize()));
+                case END -> register(context, key(metal.id() + "_ore_end"), Feature.ORE,
+                        new OreConfiguration(endStoneReplaceables,
+                                metalBlocks.ores().get("end_ore").get().defaultBlockState(), metal.veinSize()));
+                case NONE -> {
+                }
             }
         }
     }

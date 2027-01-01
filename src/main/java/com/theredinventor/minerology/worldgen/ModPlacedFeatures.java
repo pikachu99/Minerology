@@ -2,6 +2,7 @@ package com.theredinventor.minerology.worldgen;
 
 import com.theredinventor.minerology.Minerology;
 import com.theredinventor.minerology.registry.GemMaterials;
+import com.theredinventor.minerology.registry.MysticalMetals;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
@@ -151,6 +152,36 @@ public final class ModPlacedFeatures {
                             CountPlacement.of(UniformInt.of((int) Math.floor(gem.frequency()), (int) Math.ceil(gem.frequency()))),
                             HeightRangePlacement.uniform(VerticalAnchor.absolute(minY), VerticalAnchor.absolute(maxY))
                     ));
+        }
+
+        for (MysticalMetals.Metal metal : MysticalMetals.ALL) {
+                    if (!metal.oreBearing() || metal.worldgenDimension() == MysticalMetals.WorldgenDimension.NONE) {
+                        continue;
+                    }
+                    String dimension = switch (metal.worldgenDimension()) {
+                        case OVERWORLD -> "overworld";
+                        case NETHER -> "nether";
+                        case END -> "end";
+                        case NONE -> throw new IllegalStateException("Metal has no worldgen dimension: " + metal.id());
+                    };
+                    ResourceKey<ConfiguredFeature<?, ?>> configuredKey = ResourceKey.create(Registries.CONFIGURED_FEATURE,
+                            ResourceLocation.fromNamespaceAndPath(Minerology.MODID, metal.id() + "_ore_" + dimension));
+                    int minY = switch (metal.worldgenDimension()) {
+                        case NETHER, END -> Math.max(0, metal.minY());
+                        case OVERWORLD -> metal.minY();
+                        case NONE -> throw new IllegalStateException("Metal has no worldgen dimension: " + metal.id());
+                    };
+                    int maxY = switch (metal.worldgenDimension()) {
+                        case NETHER -> Math.min(127, metal.maxY());
+                        case END -> Math.min(255, metal.maxY());
+                        case OVERWORLD -> metal.maxY();
+                        case NONE -> throw new IllegalStateException("Metal has no worldgen dimension: " + metal.id());
+                    };
+                    register(context, key(metal.id() + "_ore_" + dimension), configured.getOrThrow(configuredKey),
+                            orePlacement(
+                                    CountPlacement.of(UniformInt.of((int) Math.floor(metal.frequency()), (int) Math.ceil(metal.frequency()))),
+                                    HeightRangePlacement.uniform(VerticalAnchor.absolute(minY), VerticalAnchor.absolute(maxY))
+                            ));
         }
     }
 

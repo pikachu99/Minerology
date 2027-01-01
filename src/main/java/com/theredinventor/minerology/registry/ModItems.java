@@ -9,6 +9,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.Optional;
 
 public final class ModItems {
     public static final DeferredRegister.Items ITEMS =
@@ -75,6 +76,7 @@ public final class ModItems {
     public static final DeferredItem<Item> ZIRCONIUM_INGOT = ITEMS.register("zirconium_ingot", () -> new Item(new Item.Properties()));
 
     public static final Map<String, DeferredItem<Item>> GEMS = registerGems();
+    public static final Map<String, MysticalMetalItems> MYSTICAL_METALS = registerMysticalMetals();
 
     private static Map<String, DeferredItem<Item>> registerGems() {
         Map<String, DeferredItem<Item>> gems = new LinkedHashMap<>();
@@ -85,6 +87,21 @@ public final class ModItems {
             gems.put(gem.id(), item);
         }
         return Collections.unmodifiableMap(gems);
+    }
+
+    private static Map<String, MysticalMetalItems> registerMysticalMetals() {
+        Map<String, MysticalMetalItems> metals = new LinkedHashMap<>();
+        for (MysticalMetals.Metal metal : MysticalMetals.ALL) {
+            DeferredItem<Item> ingot = ITEMS.register(metal.id() + "_ingot", () -> new Item(new Item.Properties()));
+            Optional<DeferredItem<Item>> raw = metal.oreBearing()
+                    ? Optional.of(ITEMS.register("raw_" + metal.id(), () -> new Item(new Item.Properties())))
+                    : Optional.empty();
+            metals.put(metal.id(), new MysticalMetalItems(ingot, raw));
+        }
+        return Collections.unmodifiableMap(metals);
+    }
+
+    public record MysticalMetalItems(DeferredItem<Item> ingot, Optional<DeferredItem<Item>> raw) {
     }
 
     private ModItems(){

@@ -2,6 +2,7 @@ package com.theredinventor.minerology.datagen;
 
 import com.theredinventor.minerology.Minerology;
 import com.theredinventor.minerology.registry.GemMaterials;
+import com.theredinventor.minerology.registry.MysticalMetals;
 import com.theredinventor.minerology.registry.ModItemTags;
 import com.theredinventor.minerology.registry.ModItems;
 import net.minecraft.core.HolderLookup;
@@ -321,6 +322,19 @@ public class ModItemTagsProvider extends ItemTagsProvider {
             tag(cTag("gems/" + id)).add(ModItems.GEMS.get(id).get());
             copy(cBlockTag("storage_blocks/" + id), cTag("storage_blocks/" + id));
             if (gem.oreBearing()) {
+                copy(cBlockTag("ores/" + id), cTag("ores/" + id));
+                copy(cBlockTag("ores/deepslate_" + id), cTag("ores/deepslate_" + id));
+            }
+        }
+
+        for (MysticalMetals.Metal metal : MysticalMetals.ALL) {
+            String id = metal.id();
+            ModItems.MysticalMetalItems metalItems = ModItems.MYSTICAL_METALS.get(id);
+            tag(cTag("ingots/" + id)).add(metalItems.ingot().get());
+            copy(cBlockTag("storage_blocks/" + id), cTag("storage_blocks/" + id));
+            if (metal.oreBearing()) {
+                tag(cTag("raw_materials/" + id)).add(metalItems.raw().orElseThrow().get());
+                copy(cBlockTag("storage_blocks/raw_" + id), cTag("storage_blocks/raw_" + id));
                 copy(cBlockTag("ores/" + id), cTag("ores/" + id));
                 copy(cBlockTag("ores/deepslate_" + id), cTag("ores/deepslate_" + id));
             }

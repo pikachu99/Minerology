@@ -2,6 +2,7 @@ package com.theredinventor.minerology.worldgen;
 
 import com.theredinventor.minerology.Minerology;
 import com.theredinventor.minerology.registry.GemMaterials;
+import com.theredinventor.minerology.registry.MysticalMetals;
 import com.theredinventor.minerology.worldgen.biome.ConditionalAddFeaturesBiomeModifier;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderSet;
@@ -10,6 +11,7 @@ import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BiomeTags;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.levelgen.GenerationStep;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
@@ -178,6 +180,41 @@ public final class ModBiomeModifiers {
                             : ConditionalAddFeaturesBiomeModifier.DimensionToggle.ALWAYS
             ));
         }
+
+        for (MysticalMetals.Metal metal : MysticalMetals.ALL) {
+            if (!metal.oreBearing()) {
+                continue;
+            }
+            switch (metal.worldgenDimension()) {
+                case OVERWORLD -> registerMysticalMetal(context, biomes, placed, metal.id(), "overworld",
+                        BiomeTags.IS_OVERWORLD, ConditionalAddFeaturesBiomeModifier.DimensionToggle.ALWAYS);
+                case NETHER -> registerMysticalMetal(context, biomes, placed, metal.id(), "nether",
+                        BiomeTags.IS_NETHER, ConditionalAddFeaturesBiomeModifier.DimensionToggle.NETHER);
+                case END -> registerMysticalMetal(context, biomes, placed, metal.id(), "end",
+                        BiomeTags.IS_END, ConditionalAddFeaturesBiomeModifier.DimensionToggle.END);
+                case NONE -> {
+                }
+            }
+        }
+    }
+
+    private static void registerMysticalMetal(
+            BootstrapContext<BiomeModifier> context,
+            HolderGetter<Biome> biomes,
+            HolderGetter<PlacedFeature> placed,
+            String name,
+            String dimension,
+            TagKey<Biome> biomeTag,
+            ConditionalAddFeaturesBiomeModifier.DimensionToggle toggle
+    ) {
+        ResourceKey<PlacedFeature> feature = ResourceKey.create(Registries.PLACED_FEATURE,
+                ResourceLocation.fromNamespaceAndPath(Minerology.MODID, name + "_ore_" + dimension));
+        context.register(key("add_" + name + "_ore_" + dimension), new ConditionalAddFeaturesBiomeModifier(
+                biomes.getOrThrow(biomeTag),
+                HolderSet.direct(placed.getOrThrow(feature)),
+                GenerationStep.Decoration.UNDERGROUND_ORES,
+                toggle
+        ));
     }
 
     private static void registerMaterial(

@@ -3,6 +3,7 @@ package com.theredinventor.minerology.datagen;
 import com.theredinventor.minerology.Minerology;
 import com.theredinventor.minerology.registry.ModBlocks;
 import com.theredinventor.minerology.registry.GemMaterials;
+import com.theredinventor.minerology.registry.MysticalMetals;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
@@ -320,6 +321,7 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                 .add(ModBlocks.URANIUM_ORE.get(), ModBlocks.DEEPSLATE_URANIUM_ORE.get(), ModBlocks.NETHER_URANIUM_ORE.get(), ModBlocks.END_URANIUM_ORE.get(), ModBlocks.RAW_URANIUM_BLOCK.get(), ModBlocks.URANIUM_BLOCK.get());
 
         addGemTags();
+        addMysticalMetalTags();
     }
 
     private void addGemTags() {
@@ -347,6 +349,37 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                 case STONE -> BlockTags.NEEDS_STONE_TOOL;
                 case IRON -> BlockTags.NEEDS_IRON_TOOL;
                 case DIAMOND, NETHERITE -> BlockTags.NEEDS_DIAMOND_TOOL;
+            };
+            if (harvestTag != null) {
+                tag(harvestTag).add(materialBlocks.toArray(Block[]::new));
+            }
+        }
+    }
+
+    private void addMysticalMetalTags() {
+        for (MysticalMetals.Metal metal : MysticalMetals.ALL) {
+            ModBlocks.MysticalMetalBlocks metalBlocks = ModBlocks.MYSTICAL_METALS.get(metal.id());
+            List<Block> materialBlocks = new ArrayList<>();
+
+            if (metal.oreBearing()) {
+                Block ore = metalBlocks.ores().get("ore").get();
+                Block deepslateOre = metalBlocks.ores().get("deepslate_ore").get();
+                Block netherOre = metalBlocks.ores().get("nether_ore").get();
+                Block endOre = metalBlocks.ores().get("end_ore").get();
+                tag(cTag("ores/" + metal.id())).add(ore, netherOre, endOre);
+                tag(cTag("ores/deepslate_" + metal.id())).add(deepslateOre);
+                tag(cTag("storage_blocks/raw_" + metal.id())).add(metalBlocks.rawStorage().orElseThrow().get());
+                materialBlocks.addAll(List.of(ore, deepslateOre, netherOre, endOre, metalBlocks.rawStorage().orElseThrow().get()));
+            }
+
+            Block storage = metalBlocks.storage().get();
+            tag(cTag("storage_blocks/" + metal.id())).add(storage);
+            materialBlocks.add(storage);
+            tag(BlockTags.MINEABLE_WITH_PICKAXE).add(materialBlocks.toArray(Block[]::new));
+
+            TagKey<Block> harvestTag = switch (metal.harvestLevel()) {
+                case DIAMOND, NETHERITE -> BlockTags.NEEDS_DIAMOND_TOOL;
+                case CUSTOM -> null;
             };
             if (harvestTag != null) {
                 tag(harvestTag).add(materialBlocks.toArray(Block[]::new));

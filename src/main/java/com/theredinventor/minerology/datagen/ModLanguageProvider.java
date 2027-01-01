@@ -2,6 +2,7 @@ package com.theredinventor.minerology.datagen;
 
 import com.theredinventor.minerology.Minerology;
 import com.theredinventor.minerology.registry.GemMaterials;
+import com.theredinventor.minerology.registry.MysticalMetals;
 import com.theredinventor.minerology.registry.ModBlocks;
 import com.theredinventor.minerology.registry.ModItems;
 import net.minecraft.data.PackOutput;
@@ -286,6 +287,22 @@ public class ModLanguageProvider extends LanguageProvider {
             if (!gem.id().equals("pearl")) {
                 addItem(ModItems.GEMS.get(gem.id()), name);
             }
+        }
+
+        for (MysticalMetals.Metal metal : MysticalMetals.ALL) {
+            String name = Character.toUpperCase(metal.id().charAt(0)) + metal.id().substring(1);
+            ModBlocks.MysticalMetalBlocks metalBlocks = ModBlocks.MYSTICAL_METALS.get(metal.id());
+            ModItems.MysticalMetalItems metalItems = ModItems.MYSTICAL_METALS.get(metal.id());
+            if (metal.oreBearing()) {
+                addBlock(metalBlocks.ores().get("ore"), name + " Ore");
+                addBlock(metalBlocks.ores().get("deepslate_ore"), "Deepslate " + name + " Ore");
+                addBlock(metalBlocks.ores().get("nether_ore"), "Nether " + name + " Ore");
+                addBlock(metalBlocks.ores().get("end_ore"), "End " + name + " Ore");
+                addBlock(metalBlocks.rawStorage().orElseThrow(), "Block of Raw " + name);
+                addItem(metalItems.raw().orElseThrow(), "Raw " + name);
+            }
+            addBlock(metalBlocks.storage(), "Block of " + name);
+            addItem(metalItems.ingot(), name + " Ingot");
         }
     }
 }

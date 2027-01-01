@@ -2,6 +2,7 @@ package com.theredinventor.minerology.datagen;
 
 import com.theredinventor.minerology.Minerology;
 import com.theredinventor.minerology.registry.GemMaterials;
+import com.theredinventor.minerology.registry.MysticalMetals;
 import com.theredinventor.minerology.registry.ModBlocks;
 import com.theredinventor.minerology.registry.ModItems;
 import net.minecraft.core.HolderLookup;
@@ -148,10 +149,36 @@ public class ModRecipeProvider extends RecipeProvider {
             storageBlockRecipes(output, cGemTag(gem.id()), gemItem, gemBlocks.storage().get(),
                     RecipeCategory.BUILDING_BLOCKS, RecipeCategory.MISC, gem.id());
         }
+
+        for (MysticalMetals.Metal metal : MysticalMetals.ALL) {
+            ModBlocks.MysticalMetalBlocks metalBlocks = ModBlocks.MYSTICAL_METALS.get(metal.id());
+            ModItems.MysticalMetalItems metalItems = ModItems.MYSTICAL_METALS.get(metal.id());
+            ItemLike ingot = metalItems.ingot().get();
+
+            if (metal.oreBearing()) {
+                ItemLike raw = metalItems.raw().orElseThrow().get();
+                registerOreCooking(output, raw, ingot, 0.7F, 200, 100, metal.id() + "_ingot");
+                for (var ore : metalBlocks.ores().values()) {
+                    registerOreCooking(output, ore.get(), ingot, 0.7F, 200, 100, metal.id() + "_ingot");
+                }
+                storageBlockRecipes(output, cTag("ingots/" + metal.id()), ingot, metalBlocks.storage().get(),
+                        RecipeCategory.BUILDING_BLOCKS, RecipeCategory.MISC, metal.id() + "_ingot");
+                storageBlockRecipes(output, cTag("raw_materials/" + metal.id()), raw,
+                        metalBlocks.rawStorage().orElseThrow().get(),
+                        RecipeCategory.BUILDING_BLOCKS, RecipeCategory.MISC, "raw_" + metal.id());
+            } else {
+                storageBlockRecipes(output, cTag("ingots/" + metal.id()), ingot, metalBlocks.storage().get(),
+                        RecipeCategory.BUILDING_BLOCKS, RecipeCategory.MISC, metal.id() + "_ingot");
+            }
+        }
     }
 
     private static TagKey<Item> cGemTag(String gemId) {
         return TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", "gems/" + gemId));
+    }
+
+    private static TagKey<Item> cTag(String path) {
+        return TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", path));
     }
 
     private static void registerMaterialRecipes(

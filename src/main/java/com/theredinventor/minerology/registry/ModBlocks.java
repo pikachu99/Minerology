@@ -13,6 +13,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.Optional;
 
 public final class ModBlocks {
     public static final DeferredRegister.Blocks BLOCKS =
@@ -379,6 +380,7 @@ public final class ModBlocks {
             () -> new Block(BlockBehaviour.Properties.of().strength(4.5f, 6.0f).requiresCorrectToolForDrops().sound(SoundType.METAL)));
 
     public static final Map<String, GemBlocks> GEMS = registerGemBlocks();
+    public static final Map<String, MysticalMetalBlocks> MYSTICAL_METALS = registerMysticalMetals();
 
     private ModBlocks(){
     }
@@ -407,6 +409,46 @@ public final class ModBlocks {
     }
 
     public record GemBlocks(Map<String, DeferredBlock<Block>> ores, DeferredBlock<Block> storage) {
+    }
+
+    private static Map<String, MysticalMetalBlocks> registerMysticalMetals() {
+        Map<String, MysticalMetalBlocks> metals = new LinkedHashMap<>();
+        for (MysticalMetals.Metal metal : MysticalMetals.ALL) {
+            Map<String, DeferredBlock<Block>> ores = new LinkedHashMap<>();
+            Optional<DeferredBlock<Block>> rawStorage = Optional.empty();
+            if (metal.oreBearing()) {
+                ores.put("ore", registerMysticalMetalBlock(metal, metal.id() + "_ore", SoundType.STONE));
+                ores.put("deepslate_ore", registerMysticalMetalBlock(metal, "deepslate_" + metal.id() + "_ore", SoundType.DEEPSLATE));
+                ores.put("nether_ore", registerMysticalMetalBlock(metal, "nether_" + metal.id() + "_ore", SoundType.NETHERRACK));
+                ores.put("end_ore", registerMysticalMetalBlock(metal, "end_" + metal.id() + "_ore", SoundType.STONE));
+                rawStorage = Optional.of(registerMysticalMetalBlock(metal, "raw_" + metal.id() + "_block", SoundType.METAL));
+            }
+            DeferredBlock<Block> storage = registerMysticalMetalBlock(metal, metal.id() + "_block", SoundType.METAL);
+            metals.put(metal.id(), new MysticalMetalBlocks(
+                    Collections.unmodifiableMap(ores),
+                    storage,
+                    rawStorage
+            ));
+        }
+        return Collections.unmodifiableMap(metals);
+    }
+
+    private static DeferredBlock<Block> registerMysticalMetalBlock(
+            MysticalMetals.Metal metal,
+            String name,
+            SoundType sound
+    ) {
+        return registerBlock(name, () -> new Block(BlockBehaviour.Properties.of()
+                .strength(metal.hardness(), metal.blastResistance())
+                .requiresCorrectToolForDrops()
+                .sound(sound)));
+    }
+
+    public record MysticalMetalBlocks(
+            Map<String, DeferredBlock<Block>> ores,
+            DeferredBlock<Block> storage,
+            Optional<DeferredBlock<Block>> rawStorage
+    ) {
     }
 
     private static <T extends Block> DeferredBlock<T> registerBlock(String name, java.util.function.Supplier<T> supplier) {
